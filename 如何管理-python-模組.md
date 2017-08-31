@@ -8,7 +8,7 @@
 在 Python 未來版本中，該計畫將使用絕對匯入作為預設 
 
 假設你有像這樣的模組目錄：
-<pre style="display: inline-block; background: none;">
+<pre>
 A
 ├── B
 │   ├── C
@@ -18,12 +18,12 @@ A
     └── G
 </pre>
 在 A.B.C 模組中，相對作法可以這麽做：
-<span style="display: inline-block; padding: 0.1em 0.25em 0.25em 0.25em; background: #666; color: #FFF;">Python 程式碼<br><pre style="display: inline-block; background: white; margin:0px;">
+```python
 from . import D                 # Imports A.B.D
 from .. import E                # Imports A.E
 from ..F import G               # Imports A.F.G
-</pre></span>
-前導點不能跟匯入敘述的 <b style="background: yellow; padding: 0.2em; ">import modname</b> 形式一起使用，只允許 <b style="display: inline; padding: 0.2em; ">from ... import</b> 這種形式
+```
+前導點不能跟匯入敘述的 <b>import modname</b> 形式一起使用，只允許 <b>from ... import</b> 這種形式
 <br>
 <br>
 <br>
@@ -32,7 +32,7 @@ from ..F import G               # Imports A.F.G
 * [Importing files from different folder](https://stackoverflow.com/questions/4383571/importing-files-from-different-folder)
 
 假設你有像這樣的模組目錄：
-<pre style="display: inline-block; background: none;">
+<pre>
 A
 ├── B
 │   ├── C
@@ -41,3 +41,9 @@ A
 └── F
     └── G
 </pre>
+
+```python
+import sys
+root = "/path_to_your_application"
+sys.path.append(root)
+```
