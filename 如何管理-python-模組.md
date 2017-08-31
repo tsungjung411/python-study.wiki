@@ -64,7 +64,8 @@ print('Hello, G!')
 └── A
     ├── B
     │   ├── C.py
-    │   ├── __init__.py
+    │   ├── D.py
+    │   └── __init__.py
     ├── E.py
     ├── F
     │   ├── G.py
@@ -124,7 +125,8 @@ def showInfo():
 └── A
     ├── B
     │   ├── C.py
-    │   ├── __init__.py
+    │   ├── D.py
+    │   └── __init__.py
     ├── E.py
     ├── F
     │   ├── G.py
