@@ -24,3 +24,20 @@ from .. import E                # Imports A.E
 from ..F import G               # Imports A.F.G
 </pre></span>
 前導點不能跟匯入敘述的 <b style="background: yellow; padding: 0.2em; ">import modname</b> 形式一起使用，只允許 <b style="display: inline; padding: 0.2em; ">from ... import</b> 這種形式
+<br>
+<br>
+<br>
+
+## 如何使用「絕對」參考
+* [Importing files from different folder](https://stackoverflow.com/questions/4383571/importing-files-from-different-folder)
+
+假設你有像這樣的模組目錄：
+<pre style="display: inline-block; background: none;">
+A
+├── B
+│   ├── C
+│   └── D
+├── E
+└── F
+    └── G
+</pre>
