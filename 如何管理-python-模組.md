@@ -27,6 +27,7 @@ from ..F import G               # Imports A.F.G
 <br>
 <br>
 <br>
+<br>
 
 ## 如何使用「絕對」參考
 * [Importing files from different folder](https://stackoverflow.com/questions/4383571/importing-files-from-different-folder)
@@ -54,6 +55,66 @@ import G
 **G.py**
 ```python
 print('Hello, G!')
+```
+
+**執行結果：**
+```
+/path_to_your_application$ tree
+.
+└── A
+    ├── B
+    │   ├── C.py
+    │   ├── __init__.py
+    ├── E.py
+    ├── F
+    │   ├── G.py
+    │   └── __init__.py
+    └── __init__.py
+
+/path_to_your_application$ python
+>>> from A.B import C
+Hello, G!
+```
+<br>
+<br>
+<br>
+<br>
+
+## 如何模仿「java」的模組(套件)導入？
+
+假設你有像這樣的模組目錄：
+<pre>
+A
+├── B
+│   ├── <b>C.py</b>  &lt;--- C.py 想要存取 G.py
+│   └── D.py
+├── E.py
+└── F
+    └── <b>G.py</b>
+</pre>
+
+**目錄 A 底下的 __init__.py**
+```python
+# 在初始化模組 A 的時候，自動把當前路徑 加到系統模組清單
+# 所以，不管使用 C or G，都會經過「模組A」的 __init__.py
+import sys
+import os
+sys.path.append(os.getcwd()) # current working directory
+print("import A, Done!")
+```
+
+**C.py**
+```python
+from A.F import G
+
+G.showInfo()
+```
+
+**G.py**
+```python
+print('import G!')
+def showInfo():
+    print('Hello, G!')
 ```
 
 **執行結果：**
