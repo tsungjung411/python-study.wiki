@@ -35,15 +35,30 @@ from ..F import G               # Imports A.F.G
 <pre>
 A
 ├── B
-│   ├── C
-│   └── D
-├── E
+│   ├── <b>C.py</b>  &lt;--- C.py 想要存取 G.py
+│   └── D.py
+├── E.py
 └── F
-    └── G
+    └── <b>G.py</b>
 </pre>
 
+**C.py**
 ```python
 import sys
 root = "/path_to_your_application"
-sys.path.append(root)
+sys.path.append(root + "/A/F")
+
+import G
+```
+
+**G.py**
+```python
+print('Hello, G!')
+```
+
+**執行結果：**
+```python
+/path_to_your_application $ python
+>>> from A.B import C
+Hello, G!
 ```
