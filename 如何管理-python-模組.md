@@ -57,8 +57,20 @@ print('Hello, G!')
 ```
 
 **執行結果：**
-```python
-/path_to_your_application $ python
+```
+/path_to_your_application$ tree
+.
+└── A
+    ├── B
+    │   ├── C.py
+    │   ├── __init__.py
+    ├── E.py
+    ├── F
+    │   ├── G.py
+    │   └── __init__.py
+    └── __init__.py
+
+/path_to_your_application$ python
 >>> from A.B import C
 Hello, G!
 ```
