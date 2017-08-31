@@ -168,5 +168,12 @@ def showInfo():
 
 /path_to_your_application$ python
 >>> from A.B import C
+import A, Done!
+...
+import G!
 Hello, G!
 ```
+
+不管你是在 test1/A 的 test1 底下執行 python
+還是在 test1/test2/test3/A 的 test1 底下執行 python
+都可以讓 C.py 正確無誤地匯入 G.py
