@@ -116,12 +116,19 @@ print("         path(../A): " + A_parent_path)
 print("         path(../A): " + os.path.abspath(A_parent_path))
 # [debug][end]
 
-sys.path.append(
-    os.path.abspath(
+
+# gets the current library path
+lib_path = os.path.abspath(
         os.path.join(
-            os.path.join(__file__, os.pardir), 
-            os.pardir))) 
+                os.path.join(__file__, os.pardir), 
+                os.pardir))
+
+# avoid from adding twice
+if lib_path not in sys.path:
+    sys.path.append(lib_path)
+    
 print("import A, Done!")
+print(sys.path)
 ```
 
 **C.py**
