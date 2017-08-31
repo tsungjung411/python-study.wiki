@@ -36,7 +36,7 @@ from ..F import G               # Imports A.F.G
 <pre>
 A
 ├── B
-│   ├── <b>C.py</b>  &lt;--- C.py 想要存取 G.py
+│   ├── <b>C.py</b>  &lt;--- C.py 想要存取 G.py，要如何匯入 G.py?
 │   └── D.py
 ├── E.py
 └── F
@@ -87,7 +87,7 @@ Hello, G!
 <pre>
 A
 ├── B
-│   ├── <b>C.py</b>  &lt;--- C.py 想要存取 G.py
+│   ├── <b>C.py</b>  &lt;--- C.py 想要存取 G.py，要如何匯入 G.py?
 │   └── D.py
 ├── E.py
 └── F
@@ -117,15 +117,15 @@ print("         path(../A): " + os.path.abspath(A_parent_path))
 # [debug][end]
 
 
-# gets the current library path
-lib_path = os.path.abspath(
+# gets the root path of the library
+lib_root_path = os.path.abspath(
         os.path.join(
                 os.path.join(__file__, os.pardir), 
                 os.pardir))
 
 # avoid from adding twice
-if lib_path not in sys.path:
-    sys.path.append(lib_path)
+if lib_root_path not in sys.path:
+    sys.path.append(lib_root_path)
     
 print("import A, Done!")
 print(sys.path)
