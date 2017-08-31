@@ -96,11 +96,31 @@ A
 
 **目錄 A 底下的 __init__.py**
 ```python
+# coding=utf8
 # 在初始化模組 A 的時候，自動把當前路徑 加到系統模組清單
 # 所以，不管使用 C or G，都會經過「模組A」的 __init__.py
+
 import sys
 import os
-sys.path.append(os.getcwd()) # current working directory
+
+# [debug][start]
+cwd = os.getcwd() # current working directory, where you run python
+A__init__py_path = __file__
+A_path = os.path.join(A__init__py_path, os.pardir)
+A_parent_path = os.path.join(A_path, os.pardir)
+
+print("                cwd: " + cwd)
+print("path(A/__init__.py): " + A__init__py_path)
+print("            path(A): " + A_path)
+print("         path(../A): " + A_parent_path)
+print("         path(../A): " + os.path.abspath(A_parent_path))
+# [debug][end]
+
+sys.path.append(
+    os.path.abspath(
+        os.path.join(
+            os.path.join(__file__, os.pardir), 
+            os.pardir))) 
 print("import A, Done!")
 ```
 
