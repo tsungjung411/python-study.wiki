@@ -1,38 +1,60 @@
 https://github.com/scikit-learn/scikit-learn/blob/master/sklearn/preprocessing/label.py
 
-#### LabelEncoder 提供底下功能
-- sequence2id (sequence 轉 id, 序列轉id)
-- id2sequence (id 轉 sequence, id轉序列)
-- id 通常是指唯一的、不重複的流水號
+# **NLU 常用工具 / 計算 f1-score 會用到的工具**
+- 序列轉ID
+- ID轉序列
+<br>
 
+#### LabelEncoder 提供底下功能
+- sequence2id 功能 (sequence 轉 id, 序列轉id)
+- id2sequence 功能 (id 轉 sequence, id轉序列)
+- id 通常是指唯一的、不重複的流水號
+<br>
+
+**Python程式碼：**
 ```python
 from sklearn.preprocessing import LabelEncoder
 import numpy
 
 le = LabelEncoder()
-le.fit(['__teacher__', '__student__', '__desk__', '__student__', '__desk__', '__chair__', '__student__'])
+le.fit(['BOS', '台南', '的', '霾害', '揮之不去', 'EOS'])
 
-# sequence2id, sequence 轉 id, 序列轉id
-print("ID('__teacher__') = {}".format(le.transform(["__teacher__"])))
-print("ID('__student__') = {}".format(le.transform(["__student__"])))
-print("ID('__desk__') = {}".format(le.transform(["__desk__"])))
-print("ID('__chair__') = {}".format(le.transform(["__chair__"])))
+# sequence2id (sequence 轉 id, 序列轉id)
+print("序列轉 ID：")
+print("ID('BOS') = ",     le.transform(['BOS']) )
+print("ID('台南') = ",     le.transform(['台南']) )
+print("ID('的') = ",      le.transform(['的']) )
+print("ID('霾害') = ",     le.transform(['霾害']) )
+print("ID('揮之不去') = ", le.transform(['揮之不去']) )
+print("ID('EOS') = ",     le.transform(['EOS']) )
+print("ID('BOS', '台南', 'EOS') = ", le.transform(['BOS', '台南', 'EOS']) )
 
-# id2sequence, id 轉 sequence, id轉序列
+# id2sequence (id 轉 sequence, id轉序列)
 print()
-print("Sequence([1,2]) = {}".format(le.inverse_transform([1,2])))
+print("ID 轉序列：")
+print("Sequence([0,2,1]) = {}".format(le.inverse_transform([0,2,1])))
 
 print()
+print("序列清單：")
 print(le.classes_)
 ```
 
-```
-ID('__teacher__') = [3]
-ID('__student__') = [2]
-ID('__desk__') = [1]
-ID('__chair__') = [0]
+**執行結果：**
+```python
+序列轉 ID：
+ID('BOS') =  [0]
+ID('台南') =  [2]
+ID('的') =  [4]
+ID('霾害') =  [5]
+ID('揮之不去') =  [3]
+ID('EOS') =  [1]
+ID('BOS', '台南', 'EOS') =  [0 2 1]
 
-Sequence([1,2]) = ['__desk__' '__student__']
+ID 轉序列：
+Sequence([0,2,1]) = ['BOS' '台南' 'EOS']
 
-['__chair__' '__desk__' '__student__' '__teacher__']
+序列清單：
+['BOS' 'EOS' '台南' '揮之不去' '的' '霾害']
 ```
+
+#NLU, #tool, #LabelEncoder
