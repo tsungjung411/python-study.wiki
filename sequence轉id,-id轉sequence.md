@@ -1,8 +1,8 @@
 https://github.com/scikit-learn/scikit-learn/blob/master/sklearn/preprocessing/label.py
 
 #### LabelEncoder 提供底下功能
-- sequence2id, sequence 轉 id, 序列轉id
-- id2sequence, id 轉 sequence, id轉序列
+- sequence2id (sequence 轉 id, 序列轉id)
+- id2sequence (id 轉 sequence, id轉序列)
 - id 通常是指唯一的、不重複的流水號
 
 ```python
