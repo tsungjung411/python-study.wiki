@@ -1,4 +1,33 @@
-### 為什麽需要 unstack
+### 什麽是 unstack
+就是把一個多維度陣列，沿著某個軸(維度)，進行 group by 分割陣列
+
+比如：
+```python
+import numpy
+
+a = numpy.array([
+        [[111,112],[121,122]], 
+        [[211,212],[221,222]],
+        [[311,312],[321,322]],
+    ])
+print(a)
+```
+```
+[[[111 112]
+  [121 122]]
+
+ [[211 212]
+  [221 222]]
+
+ [[311 312]
+  [321 322]]]
+```
+<br>
+<br>
+<br>
+
+
+### 為什麽需要 unstack？
 假設有一個句子，需要將句子轉成序列供 ML 分析：
 ```python
 # 原始序列，其中
@@ -31,9 +60,8 @@ token[10] = <EOS> = 2
 ```python
 # 陣列大小：(句子長度+2)x100
 [[ID=1的詞向量], [ID=3的詞向量], [ID=4的詞向量], ..., [ID=2的詞向量]]
-```
-也就是
-```python
+
+#也就是
 # 陣列大小：(句子長度+2)x100
 [[<BOS>的詞向量], ["how" 的詞向量], ["to" 的詞向量], ..., [<EOS>的詞向量]]
 ```
@@ -43,39 +71,55 @@ token[10] = <EOS> = 2
 <br>
 <br>
 
-### unstack 概念操作
+### tensor 的 unstack 操作概念
 ```python
 # 先透過 tf.nn.embedding_lookup(embedding_matrix, word_id_list) 連接
-[[0][<BOS>的詞向量],
- [1]["how" 的詞向量],
- [2]["to" 的詞向量],
- ...
- [][<EOS>的詞向量]]
-```
-
-
-### 什麽是 unstack
-就是把一個多維度陣列，沿著某個軸(維度)，進行 group by 分割陣列
-
-比如：
-```python
-import numpy
-
-a = numpy.array([
-        [[111,112],[121,122]], 
-        [[211,212],[221,222]],
-        [[311,312],[321,322]],
+with tf.Session(config=config) as sess:
+    word_id_list = tf.constant([1, 3, 4, 5, 6, 7, 8, 9, 10, 0, 2])
+    embedding_matrix = tf.constant([
+        [0,0,0,0,0],
+        [1,1,1,1,1],
+        [2,2,2,2,2],
+        [3,3,3,3,3],
+        [4,4,4,4,4],
+        [5,5,5,5,5],
+        [6,6,6,6,6],
+        [7,7,7,7,7],
+        [8,8,8,8,8],
+        [9,9,9,9,9],
+        [10,10,10,10,10]
     ])
-print(a)
-```
-```
-[[[111 112]
-  [121 122]]
-
- [[211 212]
-  [221 222]]
-
- [[311 312]
-  [321 322]]]
+    emb_word_list = tf.nn.embedding_lookup(embedding_matrix, word_id_list)
+    print(emb_word_list)
+    print(emb_word_list.eval())
+    
+    # 將 shape=(11,5) 的 tensor，拆成 11 個 shape=(5) 的 tensor 之清單
+    rnn_input = tf.unstack(emb_word_list, axis=0)
+    print(rnn_input)
 ```
 
+
+```
+with tf.Session(config=config) as sess:
+    word_id_list = tf.constant([1, 3, 4, 5, 6, 7, 8, 9, 10, 0, 2])
+    embedding_matrix = tf.constant([
+        [0,0,0,0,0],
+        [1,1,1,1,1],
+        [2,2,2,2,2],
+        [3,3,3,3,3],
+        [4,4,4,4,4],
+        [5,5,5,5,5],
+        [6,6,6,6,6],
+        [7,7,7,7,7],
+        [8,8,8,8,8],
+        [9,9,9,9,9],
+        [10,10,10,10,10]
+    ])
+    emb_word_list = tf.nn.embedding_lookup(embedding_matrix, word_id_list)
+    print(emb_word_list)
+    print(emb_word_list.eval())
+    
+    # 將 shape=(11,5) 的 tensor，拆成 11 個 shape=(5) 的 tensor 之清單
+    rnn_input = tf.unstack(emb_word_list, axis=0)
+    print(rnn_input)
+```
