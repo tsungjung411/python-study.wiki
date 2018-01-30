@@ -153,6 +153,9 @@ token[10] = <EOS> = 2
 <br>
 
 ### tensorflow 的 unstack 操作概念
+* [tf.nn.embedding_lookup API](https://www.tensorflow.org/api_docs/python/tf/nn/embedding_lookup)
+* [tf.unstack API](https://www.tensorflow.org/api_docs/python/tf/unstack)
+
 tensorflow + python 的程式碼：
 ```python
 import tensorflow as tf
