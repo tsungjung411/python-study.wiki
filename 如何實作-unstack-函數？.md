@@ -102,6 +102,10 @@ print(unstack(a, axis=2))
 
 
 ### 為什麽需要 unstack？
+![](https://raw.githubusercontent.com/tsungjung411/python-study/master/images/pic-001.png)
+![](https://raw.githubusercontent.com/tsungjung411/python-study/master/images/pic-002.png)
+![](https://raw.githubusercontent.com/tsungjung411/python-study/master/images/pic-003.png)
+
 假設有一個句子，需要將句子轉成序列供 ML 分析：
 ```python
 # 原始序列，其中
