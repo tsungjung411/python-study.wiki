@@ -17,7 +17,7 @@ A
 └── F
     └── G.py
 </pre>
-在 A.B.C 模組中，相對作法可以這麽做：
+在 A.B.C 模組中，要匯入 D, E, G 的相對作法可以這麽做：
 ```python
 from . import D                 # Imports A.B.D
 from .. import E                # Imports A.E
