@@ -79,4 +79,4 @@ this method is declared at: A
 * 主要目的：解決延伸類別的成員名稱之衝突問題
 * 發生情境：如果一個延伸類別，定義一個「跟父類別一樣名稱」的成員，名稱將產生衝突
 * [Wiki: name magling (名字修飾，又譯作名字粉碎、名字重整)](https://zh.wikipedia.org/wiki/%E5%90%8D%E5%AD%97%E4%BF%AE%E9%A5%B0)
-* [Wiki: Name_mangling#Python](https://en.wikipedia.org/wiki/Name_mangling#Python)
+* [Wiki: Name_mangling#Python](https://en.wikipedia.org/wiki/Name_mangling#Python)<br> > the mangling only prevents name collisions if a derived class defines a member with the same name.
