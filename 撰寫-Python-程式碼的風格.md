@@ -1,3 +1,10 @@
 不用多說了，只留下文章中的精華：
 
 * [Python 程式碼風格指引（Style Guide for Python Code）](http://wiki.jiayun.org/PEP_8_--_Style_Guide_for_Python_Code)
+
+
+##### 關鍵字
+* Conventional coding principle
+* Code Conventions for the Python Programming Language
+* 程式規範, 程式風格
+* 程式碼規範, 程式碼風格
