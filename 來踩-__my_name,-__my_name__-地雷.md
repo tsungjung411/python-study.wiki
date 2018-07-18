@@ -73,6 +73,7 @@ this method is declared at: A
 　
 ### 延伸閱讀
 * 可以看看這篇介紹：[Python，你到底是在__底線__什麼啦！](https://aji.tw/python%E4%BD%A0%E5%88%B0%E5%BA%95%E6%98%AF%E5%9C%A8__%E5%BA%95%E7%B7%9A__%E4%BB%80%E9%BA%BC%E5%95%A6/)
+* [StackOverflow: Private members in Python](https://stackoverflow.com/questions/2064202/private-members-in-python)
 
 　
 ### 關於 Name mangling
