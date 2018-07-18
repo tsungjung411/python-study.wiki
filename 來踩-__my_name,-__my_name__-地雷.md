@@ -70,8 +70,8 @@ this method is declared at: A
 * 案例Ｂ使用 `__xxx`，編譯器針對名稱進行「修改」，讓 A 類別（父類別）有 `_A_xxx`、 B 類別（父子類別）有 `_B_xxx`，類別A/B不會共用 `__xxx`，這種編譯手段我們稱為 [name magling (名字修飾，又譯作名字粉碎、名字重整)](https://zh.wikipedia.org/wiki/%E5%90%8D%E5%AD%97%E4%BF%AE%E9%A5%B0)
 
 
-
-　### 延伸閱讀
+　
+### 延伸閱讀
 * 可以看看這篇介紹：[Python，你到底是在__底線__什麼啦！](https://aji.tw/python%E4%BD%A0%E5%88%B0%E5%BA%95%E6%98%AF%E5%9C%A8__%E5%BA%95%E7%B7%9A__%E4%BB%80%E9%BA%BC%E5%95%A6/)
 
 　
