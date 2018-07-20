@@ -34,19 +34,19 @@ class C(B):
 a = A()
 print(a.name1)    
 print(a._name2)  
-#print(a.__name3) # error
+#print(a.__name3) # error, private class field
 print(a.name4)    
 print(a._name5)  
-#print(a.__name6) # error
+#print(a.__name6) # error, private object field
 print()
 
 b = B()
 print(b.name1)    
 print(b._name2)  
-#print(b.__name3) # error
+#print(b.__name3) # error, private class field
 print(b.name4)    
 print(b._name5)  
-#print(b.__name6) # error
+#print(b.__name6) # error, private object field
 print()
 
 c = C()
@@ -55,10 +55,10 @@ print("dir(c): ", dir(c), end='\n\n')
 
 print(c.name1)
 print(c._name2)
-#print(c.__name3) # error
-#print(c.name4)   # error
-#print(c._name5)  # error
-#print(c.__name6) # error
+#print(c.__name3) # error, private class field
+#print(c.name4)   # error, cannot be inherited 
+#print(c._name5)  # error, cannot be inherited 
+#print(c.__name6) # error, cannot be inherited 
 </pre>
 
 執行結果：
