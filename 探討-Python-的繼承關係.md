@@ -94,4 +94,3 @@ _B2
 說明：
 * 可以看出，`__field` 不管是宣告在 class, 還是 self，都無法存取。它是私有的，只有「宣告者」在自己的 class 內部可以存取。
 * 不管是 `field` 還是 `_field`，宣告在 self，都無法被繼承下來的（因為屬性是 runtime 掛上去的，當然不會出現在子類別），只有需告在 class 才能夠被繼承下來。
-* 跟 Java 不太一樣的在於 class 屬性。**Python 有支援 class 屬性繼承（i.e. static 屬性繼承）。**
