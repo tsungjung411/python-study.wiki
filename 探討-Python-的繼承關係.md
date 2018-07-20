@@ -56,9 +56,9 @@ print("dir(c): ", dir(c), end='\n\n')
 print(c.name1)
 print(c._name2)
 #print(c.__name3) # error, private class field
-#print(c.name4)   # error, cannot be inherited 
-#print(c._name5)  # error, cannot be inherited 
-#print(c.__name6) # error, cannot be inherited 
+#print(c.name4)   # error, cannot be inherited (不能被繼承下來，因為它宣告在 self)
+#print(c._name5)  # error, cannot be inherited (不能被繼承下來，因為它宣告在 self) 
+#print(c.__name6) # error, cannot be inherited (不能被繼承下來，因為它宣告在 self)
 </pre>
 
 執行結果：
