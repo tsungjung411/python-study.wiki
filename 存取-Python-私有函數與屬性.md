@@ -40,7 +40,7 @@ print("avg(1,2,3)= {}".format(field_pointer))
 
 執行結果：
 <pre>
-dir(a.__class__):
+dir(A.__class__):
  ['__abstractmethods__', '__base__', '__bases__', '__basicsize__', 
 '__call__', '__class__', '__delattr__', '__dict__', '__dictoffset__', 
 '__dir__', '__doc__', '__eq__', '__flags__', '__format__', '__ge__', 
@@ -68,3 +68,4 @@ avg(1,2,3)= 2.0
 
 特別說明：
 * 若使用 `dir(a.__class__)` 印出所有屬性，不會有 `__name__`，要用 `dir(A.__class__)` 才會有。
+* `dir(A.__class__)` 不會印出 `__avg`。
