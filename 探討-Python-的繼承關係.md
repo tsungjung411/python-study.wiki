@@ -27,10 +27,10 @@ class B(A):
         print("super(B, self).name:", super(B,self).name)
         print("super(B, self).name1:", super(B,self).name1)
         print("super(B, self)._name2:", super(B,self)._name2)  
-        print("super(B, self).__name3: X") # super(B,self).__name3 error, 類別私有成員
-        print("super(B, self).name4: X") # super(B,self).name4 error, 執行時期宣告
-        print("super(B, self)._name5: X") # super(B,self)._name5) error, 執行時期宣告
-        print("super(B, self).__name6: X") # super(B,self).__name6) # error, 執行時期宣告
+        print("super(B, self).__name3: X (類別私有成員)") # error, 類別私有成員
+        print("super(B, self).name4: X (執行時期宣告，不能被繼承下來，因為它宣告在 self)") # error
+        print("super(B, self)._name5: X (執行時期宣告，不能被繼承下來，因為它宣告在 self)") # error
+        print("super(B, self).__name6: X (執行時期宣告，不能被繼承下來，因為它宣告在 self)") # error
         print()
     # end-of-def
 # end-of-class
@@ -45,60 +45,64 @@ class C(B):
 # 測試 class & object
 # ------------------------
 a = A()
-print(a.name)
-print(a.name1)    
-print(a._name2)  
-#print(a.__name3) # error, 類別私有成員
-print(a.name4)    
-print(a._name5)  
-#print(a.__name6) # error, 類別私有成員
+print("A.name:", a.name)
+print("A.name1:", a.name1)    
+print("A._name2:", a._name2)  
+print("A.__name3: X (類別私有成員)") # error, 類別私有成員
+print("A.self.name4:", a.name4)    
+print("A.self._name5:", a._name5)  
+print("A.self.__name6: X (類別私有成員)") # error, 類別私有成員
 print()
 
 b = B()
 b.dump_b_info()
-print(b.name)
-print(b.name1)
-print(b._name2)  
-#print(b.__name3) # error, 類別私有成員
-print(b.name4)    
-print(b._name5)  
-#print(b.__name6) # error, 類別私有成員
+print("B.name:", b.name)
+print("B.name1:", b.name1)    
+print("B._name2:", b._name2)  
+print("B.__name3: X (類別私有成員)") # error, 類別私有成員
+print("B.self.name4:", b.name4)    
+print("B.self._name5:", b._name5)  
+print("B.self.__name6: X (類別私有成員)") # error, 類別私有成員
 print()
 
 c = C()
 print("dir(C): ", dir(C), end='\n\n')
 print("dir(c): ", dir(c), end='\n\n')
 
-print("c.name:", c.name)
-print("c.name1:", c.name1)
-print("c._name2:", c._name2)
-#print(c.__name3) # error, private class field
-#print(c.name4)   # error, cannot be inherited (不能被繼承下來，因為它宣告在 self)
-#print(c._name5)  # error, cannot be inherited (不能被繼承下來，因為它宣告在 self) 
-#print(c.__name6) # error, cannot be inherited (不能被繼承下來，因為它宣告在 self)
+print("C.name:", c.name)
+print("C.name1:", c.name1)
+print("C._name2:", c._name2)  
+print("C.__name3: X (類別私有成員)") # error, 類別私有成員
+print("C.self.name4: X (執行時期宣告，不能被繼承下來，因為它宣告在 self)") # error   
+print("C.self._name5: X (執行時期宣告，不能被繼承下來，因為它宣告在 self)") # error
+print("C.self.__name6: X (執行時期宣告，不能被繼承下來，因為它宣告在 self)") # error
 </pre>
 
 執行結果：
 <pre style="white-space: normal;">
-A.name
-A.name1
-A._name2
-a.name4
-a._name5
+A.name: A.name
+A.name1: A.name1
+A._name2: A._name2
+A.__name3: X (類別私有成員)
+A.self.name4: a.name4
+A.self._name5: a._name5
+A.self.__name6: X (類別私有成員)
 
-super(B,self).name: A.name
-super(B,self).name1: A.name1
-super(B,self)._name2: A._name2
-super(B,self).__name3: X
-super(B,self).name4: X
-super(B,self)._name5: X
-super(B,self).__name6: X
+super(B, self).name: A.name
+super(B, self).name1: A.name1
+super(B, self)._name2: A._name2
+super(B, self).__name3: X (類別私有成員)
+super(B, self).name4: X (執行時期宣告，不能被繼承下來，因為它宣告在 self)
+super(B, self)._name5: X (執行時期宣告，不能被繼承下來，因為它宣告在 self)
+super(B, self).__name6: X (執行時期宣告，不能被繼承下來，因為它宣告在 self)
 
-B.name
-B.name1
-B._name2
-b.name4
-b._name5
+B.name: B.name
+B.name1: B.name1
+B._name2: B._name2
+B.__name3: X (類別私有成員)
+B.self.name4: b.name4
+B.self._name5: b._name5
+B.self.__name6: X (類別私有成員)
 
 dir(C):  ['_A__name3', '_B__name3', '__class__', '__delattr__', 
 '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', 
@@ -114,9 +118,13 @@ dir(c):  ['_A__name3', '_B__name3', '__class__', '__delattr__',
 '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', 
 '__subclasshook__', '__weakref__', '_name2', 'name', 'name1']
 
-c.name: B.name
-c.name1: B.name1
-c._name2: B._name2
+C.name: B.name
+C.name1: B.name1
+C._name2: B._name2
+C.__name3: X (類別私有成員)
+C.self.name4: X (執行時期宣告，不能被繼承下來，因為它宣告在 self)
+C.self._name5: X (執行時期宣告，不能被繼承下來，因為它宣告在 self)
+C.self.__name6: X (執行時期宣告，不能被繼承下來，因為它宣告在 self)
 </pre>
 
 說明：
