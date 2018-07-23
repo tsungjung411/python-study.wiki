@@ -68,29 +68,31 @@ print("c._name2:", c._name2)
 
 執行結果：
 <pre style="white-space: normal;">
-A1
-_A2
-a4
-_a5
+A.name
+A.name1
+A._name2
+a.name4
+a._name5
 
-B1
-_B2
-b4
-_b5
+B.name
+B.name1
+B._name2
+b.name4
+b._name5
 
 dir(C):  ['_A__name3', '_B__name3', '__class__', '__delattr__', 
 '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', 
 '__getattribute__', '__gt__', '__hash__', '__init__', '__le__', 
 '__lt__', '__module__', '__ne__', '__new__', '__reduce__', 
 '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', 
-'__subclasshook__', '__weakref__', '_name2', 'name1']
+'__subclasshook__', '__weakref__', '_name2', 'name', 'name1']
 
 dir(c):  ['_A__name3', '_B__name3', '__class__', '__delattr__', 
 '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', 
 '__getattribute__', '__gt__', '__hash__', '__init__', '__le__', 
 '__lt__', '__module__', '__ne__', '__new__', '__reduce__', 
 '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', 
-'__subclasshook__', '__weakref__', '_name2', 'name1']
+'__subclasshook__', '__weakref__', '_name2', 'name', 'name1']
 
 c.name: B.name
 c.name1: B.name1
