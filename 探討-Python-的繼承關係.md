@@ -2,23 +2,25 @@
 <pre>
 class A:
     def __init__(self):
-        A.name1 = 'A1'
-        A._name2 = '_A2'
-        A.__name3 = '__A3'
-        self.name4 = 'a4'
-        self._name5 = '_a5'
-        self.__name6 = '__a6'
+        A.name = 'A.name'
+        A.name1 = 'A.name1'
+        A._name2 = 'A._name2'
+        A.__name3 = 'A.__name3'
+        self.name4 = 'a.name4'
+        self._name5 = 'a._name5'
+        self.__name6 = 'a.__name6'
     # end-of-def
 # end-of-class
 
 class B(A):
     def __init__(self):
-        B.name1 = 'B1'
-        B._name2 = '_B2'
-        B.__name3 = '__B3'
-        self.name4 = 'b4'
-        self._name5 = '_b5'
-        self.__name6 = '__b6'
+        B.name = 'B.name'
+        B.name1 = 'B.name1'
+        B._name2 = 'B._name2'
+        B.__name3 = 'B.__name3'
+        self.name4 = 'b.name4'
+        self._name5 = 'b._name5'
+        self.__name6 = 'b._name6'
     # end-of-def
 # end-of-class
         
@@ -32,6 +34,7 @@ class C(B):
 # 測試 class & object
 # ------------------------
 a = A()
+print(a.name)
 print(a.name1)    
 print(a._name2)  
 #print(a.__name3) # error, private class field
@@ -41,7 +44,8 @@ print(a._name5)
 print()
 
 b = B()
-print(b.name1)    
+print(b.name)
+print(b.name1)
 print(b._name2)  
 #print(b.__name3) # error, private class field
 print(b.name4)    
@@ -53,8 +57,9 @@ c = C()
 print("dir(C): ", dir(C), end='\n\n')
 print("dir(c): ", dir(c), end='\n\n')
 
-print(c.name1)
-print(c._name2)
+print("c.name:", c.name)
+print("c.name1:", c.name1)
+print("c._name2:", c._name2)
 #print(c.__name3) # error, private class field
 #print(c.name4)   # error, cannot be inherited (不能被繼承下來，因為它宣告在 self)
 #print(c._name5)  # error, cannot be inherited (不能被繼承下來，因為它宣告在 self) 
@@ -87,8 +92,9 @@ dir(c):  ['_A__name3', '_B__name3', '__class__', '__delattr__',
 '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', 
 '__subclasshook__', '__weakref__', '_name2', 'name1']
 
-B1
-_B2
+c.name: B.name
+c.name1: B.name1
+c._name2: B._name2
 </pre>
 
 說明：
