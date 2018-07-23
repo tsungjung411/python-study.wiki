@@ -41,7 +41,12 @@ print("avg(1,2,3)= {}".format(field_pointer))
 執行結果：
 <pre>
 dir(a.__class__):
- ['_A__avg', '_A__sum', '__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__'] 
+ ['_A__avg', '_A__sum', '__class__', '__delattr__', '__dict__', 
+'__dir__', '__doc__', '__eq__', '__format__', '__ge__', 
+'__getattribute__', '__gt__', '__hash__', '__init__', '__le__', 
+'__lt__', '__module__', '__ne__', '__new__', '__reduce__', 
+'__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', 
+'__subclasshook__', '__weakref__'] 
 
 --------------------------------------------
 method_name:  _A__sum
