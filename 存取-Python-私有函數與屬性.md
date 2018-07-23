@@ -61,3 +61,6 @@ field_name:  _A__avg
 field_pointer:  2.0
 avg(1,2,3)= 2.0
 </pre>
+
+特別說明：
+* 使用 `dir(a.__class__)` 印出所有屬性，並沒有看到 `__name__`
