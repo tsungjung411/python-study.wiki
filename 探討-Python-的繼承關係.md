@@ -22,6 +22,17 @@ class B(A):
         self._name5 = 'b._name5'
         self.__name6 = 'b._name6'
     # end-of-def
+    
+    def dump_b_info(self):
+        print("super(B, self).name:", super(B,self).name)
+        print("super(B, self).name1:", super(B,self).name1)
+        print("super(B, self)._name2:", super(B,self)._name2)  
+        print("super(B, self).__name3: X") # super(B,self).__name3 error, 類別私有成員
+        print("super(B, self).name4: X") # super(B,self).name4 error, 執行時期宣告
+        print("super(B, self)._name5: X") # super(B,self)._name5) error, 執行時期宣告
+        print("super(B, self).__name6: X") # super(B,self).__name6) # error, 執行時期宣告
+        print()
+    # end-of-def
 # end-of-class
         
 class C(B):
@@ -37,20 +48,21 @@ a = A()
 print(a.name)
 print(a.name1)    
 print(a._name2)  
-#print(a.__name3) # error, private class field
+#print(a.__name3) # error, 類別私有成員
 print(a.name4)    
 print(a._name5)  
-#print(a.__name6) # error, private object field
+#print(a.__name6) # error, 類別私有成員
 print()
 
 b = B()
+b.dump_b_info()
 print(b.name)
 print(b.name1)
 print(b._name2)  
-#print(b.__name3) # error, private class field
+#print(b.__name3) # error, 類別私有成員
 print(b.name4)    
 print(b._name5)  
-#print(b.__name6) # error, private object field
+#print(b.__name6) # error, 類別私有成員
 print()
 
 c = C()
@@ -73,6 +85,14 @@ A.name1
 A._name2
 a.name4
 a._name5
+
+super(B,self).name: A.name
+super(B,self).name1: A.name1
+super(B,self)._name2: A._name2
+super(B,self).__name3: X
+super(B,self).name4: X
+super(B,self)._name5: X
+super(B,self).__name6: X
 
 B.name
 B.name1
