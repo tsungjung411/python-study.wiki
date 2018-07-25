@@ -1,0 +1,52 @@
+## 名詞解釋
+* 「一顆星*」: single star/asterisk
+* 「兩顆星**」: double stars/asterisks
+* 「一顆星*」與「兩顆星**」是 python 函數的特殊用法，用來支援「不定個數」的函數參數
+  * 「一顆星*」是給 list/tuple 使用
+  * 「兩顆星**」是給 dict 使用，可以想像成 key:value 會是 *:*，所以需要兩個星 :star: :star: 
+
+　
+## 來看看「一顆星*」的實際範例
+* 「一顆星*」若用在函數的參數(parameter)，表示「收合(Collapse)」多個傳入參數，變成一個參數
+* 「一顆星*」若用在函數的引數(argument)，表示「展開(Expand)」一個參數，變成多個參數
+<pre>
+class Math:
+    def sum(self, *input_x):
+        print('Math: sum: type(input_x):', type(input_x))
+        total = 0
+        index = 0
+        for x in input_x:
+            print(' - input_x[{}] = {} (type:{})'.format(index, x, type(x)))
+            index += 1
+            
+            total += x
+        # end-of-for
+        return total
+    # end-of-def
+    
+    def avg(self, *input_x):
+        print('Math: avg: type(input_x):', type(input_x))
+        return self.sum(*input_x) / len(input_x)
+    # end-of-def
+    
+math = Math()
+print("sum(1,2,3): ", math.sum(1,2,3))
+print()
+print("avg(1,2,3): ", math.avg(1,2,3))
+</pre>
+
+執行結果：
+<pre>
+Math: sum: type(input_x): <class 'tuple'>
+ - input_x[0] = 1 (type:<class 'int'>)
+ - input_x[1] = 2 (type:<class 'int'>)
+ - input_x[2] = 3 (type:<class 'int'>)
+sum(1,2,3):  6
+
+Math: avg: type(input_x): <class 'tuple'>
+Math: sum: type(input_x): <class 'tuple'>
+ - input_x[0] = 1 (type:<class 'int'>)
+ - input_x[1] = 2 (type:<class 'int'>)
+ - input_x[2] = 3 (type:<class 'int'>)
+avg(1,2,3):  2.0
+</pre>
