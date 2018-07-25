@@ -37,10 +37,22 @@ class Math:
         return average
     # end-of-def
     
+    def avg_error(self, *input_x):
+        print('Math: avg: type(input_x):', type(input_x))
+        
+        # [錯誤使用] 
+        # 以為 avg(self, *input_x) 的 input_x 
+        # 等同 sum(self, *input_x) input_x
+        average = self.sum(input_x) / len(input_x)
+        return average
+    # end-of-def
+
 math = Math()
 print("sum(1,2,3): ", math.sum(1,2,3))
 print()
 print("avg(1,2,3): ", math.avg(1,2,3))
+print()
+print("avg_error(1,2,3): ", math.avg_error(1,2,3))
 ```
 
 執行結果：
