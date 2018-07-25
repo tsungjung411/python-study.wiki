@@ -7,8 +7,8 @@
 
 　
 ## 來看看「一顆星*」的實際範例
-* 「一顆星*」若用在函數的參數(parameter)，表示「收合(Collapse)」多個傳入參數，變成一個參數
-* 「一顆星*」若用在函數的引數(argument)，表示「展開(Expand)」一個參數，變成多個參數
+* 「一顆星*」若用在函數的參數(parameter)，表示「收合(Collapse)」多個傳入引數，變成一個傳入參數
+* 「一顆星*」若用在函數的引數(argument)，表示「展開(Expand)」一個傳入引數，變成多個傳入參數
 ```python
 class Math:
     def sum(self, *input_x):
@@ -84,8 +84,8 @@ TypeError: unsupported operand type(s) for +=: 'int' and 'tuple'
 　
 ## 來看看「兩顆星**」的實際範例
 * 「兩顆星**」核心概念，都如同「一顆星*」
-* 「兩顆星**」若用在函數的參數(parameter)，表示「收合(Collapse)」多個傳入參數，變成一個參數
-* 「兩顆星**」若用在函數的引數(argument)，表示「展開(Expand)」一個參數，變成多個參數
+* 「兩顆星**」若用在函數的參數(parameter)，表示「收合(Collapse)」多個傳入引數，變成一個傳入參數
+* 「兩顆星**」若用在函數的引數(argument)，表示「展開(Expand)」一個傳入引數，變成多個傳入參數
 
 ```python
 def black_box(**args_dict):
