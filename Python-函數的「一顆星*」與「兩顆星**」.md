@@ -56,7 +56,7 @@ print("avg_error(1,2,3): ", math.avg_error(1,2,3))
 ```
 
 執行結果：
-<pre>
+```
 Math: sum: type(input_x): <class 'tuple'>
  - input_x[0] = 1 (type:<class 'int'>)
  - input_x[1] = 2 (type:<class 'int'>)
@@ -69,4 +69,19 @@ Math: sum: type(input_x): <class 'tuple'>
  - input_x[1] = 2 (type:<class 'int'>)
  - input_x[2] = 3 (type:<class 'int'>)
 avg(1,2,3):  2.0
-</pre>
+
+Math: avg: type(input_x): <class 'tuple'>
+Math: sum: type(input_x): <class 'tuple'>
+ - input_x[0] = (1, 2, 3) (type:<class 'tuple'>)
+---------------------------------------------------------------------------
+TypeError                                 Traceback (most recent call last)
+...
+<ipython-input-32-5724cdbc9f59> in sum(self, *input_x)
+      9             index += 1
+     10 
+---> 11             total += x
+     12         # end-of-for
+     13         return total
+
+TypeError: unsupported operand type(s) for +=: 'int' and 'tuple'
+```
