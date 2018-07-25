@@ -12,6 +12,7 @@
 ```python
 class Math:
     def sum(self, *input_x):
+        # *input_x 表示「收合(Collapse)」多個傳入參數，變成一個參數
         print('Math: sum: type(input_x):', type(input_x))
         total = 0
         index = 0
@@ -26,7 +27,14 @@ class Math:
     
     def avg(self, *input_x):
         print('Math: avg: type(input_x):', type(input_x))
-        return self.sum(*input_x) / len(input_x)
+        
+        # *input_x: 表示「展開(Expand)」一個參數，變成多個參數
+        average = self.sum(*input_x) / len(input_x)
+        
+        # [錯誤使用] 
+        # 以為 avg(self, *input_x) 的 input_x 同 sum(self, *input_x) input_x
+        # average = self.sum(input_x) / len(input_x)
+        return average
     # end-of-def
     
 math = Math()
