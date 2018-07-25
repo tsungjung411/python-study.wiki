@@ -89,7 +89,8 @@ TypeError: unsupported operand type(s) for +=: 'int' and 'tuple'
 
 ```python
 def black_box(**args_dict):
-    # *x_input_dict 表示「收合(Collapse)」多個傳入參數，變成一個參數
+    # *args_dict 表示「收合(Collapse)」多個傳入參數，變成一個參數
+    # *args_dict 一般常命名成 *kwargs，表示 keyword arguments
     print('black_box: type(args_dict):', type(args_dict))
 
     for key, value in args_dict.items():
