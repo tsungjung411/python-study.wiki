@@ -1,7 +1,7 @@
 ## 名詞解釋
 * 「一顆星*」: single star/asterisk
 * 「兩顆星**」: double stars/asterisks
-* 「一顆星*」與「兩顆星**」是 python 函數的特殊用法，用來支援「不定個數」的函數參數
+* 「一顆星*」與「兩顆星**」是 python 函數的特殊用法，用來支援「不定個數(arbitrary number)」的函數參數
   * 「一顆星*」是給 list/tuple 使用
   * 「兩顆星**」是給 dict 使用，可以想像成 key:value 會是 \*:\*，所以需要兩個星 :star: :star: 
 
@@ -79,4 +79,51 @@ TypeError                                 Traceback (most recent call last)
      13         return total
 
 TypeError: unsupported operand type(s) for +=: 'int' and 'tuple'
+```
+
+　
+## 來看看「兩顆星**」的實際範例
+* 「兩顆星**」核心概念，都如同「一顆星*」
+* 「兩顆星**」若用在函數的參數(parameter)，表示「收合(Collapse)」多個傳入參數，變成一個參數
+* 「兩顆星**」若用在函數的引數(argument)，表示「展開(Expand)」一個參數，變成多個參數
+
+```python
+def black_box(**args_dict):
+    # *x_input_dict 表示「收合(Collapse)」多個傳入參數，變成一個參數
+    print('black_box: type(args_dict):', type(args_dict))
+
+    for key, value in args_dict.items():
+        print(' - args_dict[{}] = {}'.format(key, value))
+    # end-of-for
+    print('x =', args_dict['x'])
+    print('y =', args_dict.get('y'))
+    return args_dict
+# end-of-def
+
+def forward(**args_dict):
+    return black_box(**args_dict)
+# end-of-def    
+
+print("black_box(x=1,y=2): ", black_box(x=1,y=2))
+print()
+print("forward(x=1,y=2,z=3,w=4): ", forward(x=1,y=2,z=3,w=4))
+```
+
+執行結果：
+```
+black_box: type(args_dict): <class 'dict'>
+ - args_dict[x] = 1
+ - args_dict[y] = 2
+x = 1
+y = 2
+black_box(x=1,y=2):  {'x': 1, 'y': 2}
+
+black_box: type(args_dict): <class 'dict'>
+ - args_dict[z] = 3
+ - args_dict[w] = 4
+ - args_dict[x] = 1
+ - args_dict[y] = 2
+x = 1
+y = 2
+forward(x=1,y=2,z=3,w=4):  {'z': 3, 'w': 4, 'x': 1, 'y': 2}
 ```
