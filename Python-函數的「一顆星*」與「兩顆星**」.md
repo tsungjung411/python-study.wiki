@@ -29,23 +29,18 @@ class Math:
         print('Math: avg: type(input_x):', type(input_x))
         
         # *input_x: 表示「展開(Expand)」一個參數，變成多個參數
-        average = self.sum(*input_x) / len(input_x)
-        
-        # [錯誤使用] 
-        # 以為 avg(self, *input_x) 的 input_x 同 sum(self, *input_x) input_x
-        # average = self.sum(input_x) / len(input_x)
-        return average
+        return self.sum(*input_x) / len(input_x)
     # end-of-def
     
     def avg_error(self, *input_x):
-        print('Math: avg: type(input_x):', type(input_x))
+        print('Math: avg_error: type(input_x):', type(input_x))
         
         # [錯誤使用] 
         # 以為 avg(self, *input_x) 的 input_x 
-        # 等同 sum(self, *input_x) input_x
-        average = self.sum(input_x) / len(input_x)
-        return average
+        # 等同 sum(self, *input_x) 的 input_x
+        return self.sum(input_x) / len(input_x)
     # end-of-def
+# end-of-class
 
 math = Math()
 print("sum(1,2,3): ", math.sum(1,2,3))
@@ -70,7 +65,7 @@ Math: sum: type(input_x): <class 'tuple'>
  - input_x[2] = 3 (type:<class 'int'>)
 avg(1,2,3):  2.0
 
-Math: avg: type(input_x): <class 'tuple'>
+Math: avg_error: type(input_x): <class 'tuple'>
 Math: sum: type(input_x): <class 'tuple'>
  - input_x[0] = (1, 2, 3) (type:<class 'tuple'>)
 ---------------------------------------------------------------------------
