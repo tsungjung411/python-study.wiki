@@ -1,6 +1,6 @@
 ## 名詞解釋
 * 「一顆星*」: single star/asterisk
-* 「兩顆星**」: double stars/asterisks
+* 「兩顆星**」: double stars/asterisks, two stars/asterisks
 * 「一顆星*」與「兩顆星**」是 python 函數的特殊用法，用來支援「不定個數(arbitrary number)」的函數參數
   * 「一顆星*」是給 list/tuple 使用
   * 「兩顆星**」是給 dict 使用，可以想像成 key:value 會是 \*:\*，所以需要兩個星 :star: :star: 
