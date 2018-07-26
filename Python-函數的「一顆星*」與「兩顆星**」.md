@@ -136,7 +136,8 @@ forward(x=1,y=2,z=3,w=4):  {'z': 3, 'w': 4, 'x': 1, 'y': 2}
   * Python 只有一個函數統一窗口，不像 Java 那樣有多個函數窗口
 
 
-　
-　
+<br>
+<br>
+
 ## 相關連接
 * [What does ** (double star/asterisk) and * (star/asterisk) do for parameters?](https://stackoverflow.com/questions/36901/what-does-double-star-asterisk-and-star-asterisk-do-for-parameters)
