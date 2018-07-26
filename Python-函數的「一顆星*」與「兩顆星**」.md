@@ -134,3 +134,9 @@ forward(x=1,y=2,z=3,w=4):  {'z': 3, 'w': 4, 'x': 1, 'y': 2}
   * 多載(overloading)：相同函數名稱，但有不同的參數型別、不同的參數個數
   * 實際上，Python 並無「多載(overloading)」功能，而是透過「兩顆星**」來達到一樣的目的
   * Python 只有一個函數統一窗口，不像 Java 那樣有多個函數窗口
+
+
+　
+　
+## 相關連接
+* [What does ** (double star/asterisk) and * (star/asterisk) do for parameters?](https://stackoverflow.com/questions/36901/what-does-double-star-asterisk-and-star-asterisk-do-for-parameters)
