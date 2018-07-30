@@ -45,6 +45,8 @@ def override(interface):
     print('override:interface:', interface)
     def overrider(method):
         print('override:overrider:method:', method)
+        
+        # https://goo.gl/GWWfwm  The assert statement
         if (method.__name__ in dir(interface)) == False:
             raise AssertionError(
                 "the method '{}' does not exist in {}".format(
@@ -67,7 +69,7 @@ class MyObject(MyInterface):
     # end-of-def
     
     @override(MyInterface)
-    def print_hello_world(self):
+    def print_hello_world(self): # compilation error
         print("Hello, World!")
     # end-of-def
 # end-of-class
