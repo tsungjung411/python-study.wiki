@@ -11,6 +11,7 @@
   * 若一個 method 標註了 @Override，但該 method 不存在於父類別以上，則會回報編譯錯誤
   * (method 可指為 方法/函數)
 
+　
 ## 零參數-簡單版
 ```python
 def my_decoration(target_name):
@@ -34,4 +35,53 @@ class MyInterface:
 ```
 my_decoration:target_name: <function MyInterface.say_hello_world at 0x7f51c859b598>
 my_decoration:target_name: <class '__main__.MyInterface'>
+```
+
+　
+## 實作 Java 的 @Override
+```python
+# 在 python 裡, annotation 一般都是用全小寫表示，如 @staticmethod, @classmethod
+def override(interface):
+    print('override:interface:', interface)
+    def overrider(method):
+        print('override:overrider:method:', method)
+        if (method.__name__ in dir(interface)) == False:
+            raise AssertionError(
+                "the method '{}' does not exist in {}".format(
+                method, interface.__name__))
+        return method # optional
+    # end-of-def
+    return overrider # 回傳 method 指標
+# end-of-def
+
+class MyInterface:
+    def say_hello_world(self):
+        raise Exception("need to implement 'say_hello_world'")
+    # end-of-def
+# end-of-class
+
+class MyObject(MyInterface):
+    @override(MyInterface)
+    def say_hello_world(self):
+        print("Hello, World!")
+    # end-of-def
+    
+    @override(MyInterface)
+    def print_hello_world(self):
+        print("Hello, World!")
+    # end-of-def
+# end-of-class
+```
+
+執行結果：
+```
+override:interface: <class '__main__.MyInterface'>
+override:overrider:method: <function MyObject.say_hello_world at 0x7f51c85c1620>
+override:interface: <class '__main__.MyInterface'>
+override:overrider:method: <function MyObject.print_hello_world at 0x7f51c8573268>
+---------------------------------------------------------------------------
+AssertionError                            Traceback (most recent call last)
+...
+AssertionError: the method '<function MyObject.print_hello_world at 0x7f51c8573268>'
+ does not exist in MyInterface
 ```
