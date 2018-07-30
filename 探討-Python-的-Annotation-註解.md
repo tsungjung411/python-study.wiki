@@ -2,23 +2,28 @@
 * 中文翻譯
   * [註解(18800項)](https://www.google.com.tw/search?q=java+annotation+"註解") / [註釋(7880項)](https://www.google.com.tw/search?q=+java+annotation+%22%E8%A8%BB%E9%87%8B%22) / [標註(4190項)](https://www.google.com.tw/search?q=java+annotation+"標註")
   * 但講「註解」會分不清楚是程式的註解(comment)，還是程式的註解(annotation)，我會傾向使用「標註」
+
 * 標註的功能
   * 就像一般程式註解(comment)一樣，但具有可程式化功能
   * 也就是，程式可對「標註(Annotation)」加以管理，但無法管理一般「文字註解(comment)」
+  * 而可程式化功能，主要用途在於「靜態/動態管理相關的程式碼」
+
 * 標註的情境
   * 可以透過標註，協助檢查 class, method 的繼承, method 的參數, 或是成員變數（看程式語言的支援程度）
   * 像 Java 的 @Override 就可以檢查父類別是否具有該 method
   * 若一個 method 標註了 @Override，但該 method 不存在於父類別以上，則會回報編譯錯誤
   * (method 可指為 方法/函數)
 
+* 以下實作有點複雜...
+
 　
-## 簡單版1-Case1: 零參數
+## 簡單版1-Case1: 無參數
 ```python
 def my_decoration(target): 
     # target: 
     #    Case1: 若「標註」沒有參數，內容值為「被標註者本身」
     #    Case2: 若「標註」有參數，內容值為「該標註所傳入的參數」（如同一般函數的參數定義與處理）
-    print('my_decoration:target:', target) 
+    print('my_decoration: target:', target) 
     
     def my_overrider(target):
         # 同上，
@@ -39,7 +44,7 @@ class MyInterface:
 
 執行結果：
 ```
-my_decoration:target: <function MyInterface.say_hello_world at 0x7f51c85737b8>
+my_decoration: target: <function MyInterface.say_hello_world at 0x7f51c85737b8>
 ```
 
 　
@@ -49,7 +54,7 @@ def my_decoration(target):
     # target: 
     #    Case1: 若「標註」沒有參數，內容值為「被標註者本身」
     #    Case2: 若「標註」有參數，內容值為「該標註所傳入的參數」（如同一般函數的參數定義與處理）
-    print('my_decoration:target:', target) 
+    print('my_decoration: target:', target) 
     
     def my_overrider(target):
         # 同上，
@@ -70,11 +75,42 @@ class MyInterface:
 
 執行結果：
 ```
-my_decoration:target: my_python
+my_decoration: target: my_python
 my_decoration: my_overrider: target:  <function MyInterface.say_hello_world at 0x7f51c8597378>
 ```
+
+　
+
+　
+## 實作 Java 的 abstract 修飾子
+* 屬於 Case1 的範例
+```python
+# 在 python 裡, annotation 一般都是用全小寫表示，如 @staticmethod, @classmethod
+def abstarct(class_or_method): 
+    print('abstarct: class_or_method:', class_or_method) 
+# end-of-def
+
+@abstarct # 用來表示該 class 不能被實體化(instantiation)
+class MyInterface:
+    
+    @abstarct
+    def say_hello_world(self):
+        pass
+    # end-of-def
+# end-of-class
+```
+
+執行結果：
+```
+abstarct: class_or_method: <function MyInterface.say_hello_world at 0x7f51c8597f28>
+abstarct: class_or_method: <class '__main__.MyInterface'>
+```
+
+　
+
 　
 ## 實作 Java 的 @Override
+* 屬於 Case2 的範例
 ```python
 # 在 python 裡, annotation 一般都是用全小寫表示，如 @staticmethod, @classmethod
 def override(interface):
