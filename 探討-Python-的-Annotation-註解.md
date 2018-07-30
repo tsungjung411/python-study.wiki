@@ -87,3 +87,8 @@ AssertionError                            Traceback (most recent call last)
 ...
 AssertionError: the method '<function MyObject.print_hello_world at 0x7f51c859b158>' does not exist in MyInterface
 ```
+
+
+## 參考資料
+* [In Python, how do I indicate I'm overriding a method?](https://stackoverflow.com/questions/1167617/in-python-how-do-i-indicate-im-overriding-a-method)
+* [基于 Python 3 新增的函数注解语法，实现参数类型检查功能](https://mozillazg.com/2016/01/python-function-argument-type-check-base-on-function-annotations.html)
