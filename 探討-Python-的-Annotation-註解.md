@@ -85,27 +85,57 @@ my_decoration: my_overrider: target:  <function MyInterface.say_hello_world at 0
 ## 實作 Java 的 abstract 修飾子
 * 屬於 Case1 的範例
 ```python
-# 在 python 裡, annotation 一般都是用全小寫表示，如 @staticmethod, @classmethod
-def abstarct(class_or_method): 
-    print('abstarct: class_or_method:', class_or_method) 
+def abstract(target=None):
+    print('abstract: target:', target)
+    if hasattr(target, '__annotations__'):
+        target.__annotations__['abstract'] = True
+    else:
+        target.__annotations__ = {'abstract': True}
+    # end-of-if
+    return target # 回傳 method 指標
 # end-of-def
 
-@abstarct # 用來表示該 class 不能被實體化(instantiation)
+def isabstract(target):
+    if target and hasattr(target, '__annotations__'):
+        return True
+    # end-of-if
+    return False
+# end-of-if
+
+@abstract
 class MyInterface:
-    
-    @abstarct
+    @abstract
     def say_hello_world(self):
-        pass
+        raise Exception("need to implement 'say_hello_world'")
     # end-of-def
 # end-of-class
+
+class MyObject(MyInterface):
+    def say_hello_world(self):
+        print("Hello, World!")
+    # end-of-def
+# end-of-class
+
+o = MyObject()
+o.say_hello_world()
+
+print("isabstract(MyInterface):", isabstract(MyInterface))
+print("isabstract(MyObject):", isabstract(MyObject), 
+      "(需要透過 @override 去檢查 class 的 method 是否已經都實作，若已經都實作，就可以將 class 的 abstarct 取消掉)")
 ```
 
 執行結果：
 ```
-abstarct: class_or_method: <function MyInterface.say_hello_world at 0x7f51c8597f28>
-abstarct: class_or_method: <class '__main__.MyInterface'>
+abstract: target: <function MyInterface.say_hello_world at 0x7f5c3836df28>
+abstract: target: <class '__main__.MyInterface'>
+Hello, World!
+isabstract(MyInterface): True
+isabstract(MyObject): True (需要透過 @override 去檢查 class 的 method 是否已經都實作，若已經都實作，就可以將 class 的 abstarct 取消掉)
 ```
 
+補充說明：
+* 實作 abstract 不簡單，需要檢查所有父類別的 abstract method，是否已經都被實作
+* 簡單方法處理，直接在 class 上加一個底線，如 ```class _xxx```，區分是否是 abstarct class 或是 base class
 　
 
 　
