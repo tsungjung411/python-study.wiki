@@ -51,6 +51,7 @@ def override(interface):
             raise AssertionError(
                 "the method '{}' does not exist in {}".format(
                 method, interface.__name__))
+        # end-ofif
         return method # optional
     # end-of-def
     return overrider # 回傳 method 指標
