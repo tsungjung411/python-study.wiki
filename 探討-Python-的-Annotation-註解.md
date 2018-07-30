@@ -82,6 +82,5 @@ override:overrider:method: <function MyObject.print_hello_world at 0x7f51c857326
 ---------------------------------------------------------------------------
 AssertionError                            Traceback (most recent call last)
 ...
-AssertionError: the method '<function MyObject.print_hello_world at 0x7f51c8573268>'
- does not exist in MyInterface
+AssertionError: the method '<function MyObject.print_hello_world at 0x7f51c859b158>' does not exist in MyInterface
 ```
