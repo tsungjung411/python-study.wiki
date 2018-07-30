@@ -1,28 +1,37 @@
 ## Annotation
 * 中文翻譯
-  * [註解(18800項)](https://www.google.com.tw/search?q=java+annotation+"註解") / [註釋(7880項)](https://www.google.com.tw/search?q=+java+annotation+%22%E8%A8%BB%E9%87%8B%22) / [標註(4190項，通常用作動詞)](https://www.google.com.tw/search?q=java+annotation+"標註")
+  * [註解(18800項)](https://www.google.com.tw/search?q=java+annotation+"註解") / [註釋(7880項)](https://www.google.com.tw/search?q=+java+annotation+%22%E8%A8%BB%E9%87%8B%22) / [標註(4190項)](https://www.google.com.tw/search?q=java+annotation+"標註")
+  * 但講「註解」會分不清楚是程式的註解(comment)，還是程式的註解(annotation)，我會傾向使用「標註」
 * 標註的功能
-  * 就像一般註解一樣，但具有可程式化功能。也就是，程式可對「註解」加以管理，但無法管理一般文字無法管理。
+  * 就像一般程式註解(comment)一樣，但具有可程式化功能
+  * 也就是，程式可對「標註(Annotation)」加以管理，但無法管理一般「文字註解(comment)」
 * 標註的情境
-  * 可以透過註解，協助檢查 class, method 的繼承, method 的參數等
+  * 可以透過標註，協助檢查 class, method 的繼承, method 的參數, 或是成員變數（看程式語言的支援程度）
   * 像 Java 的 @Override 就可以檢查父類別是否具有該 method
-  * 若一個 method 標注了 @Override，但該 method 不存在於父類別以上，則會回報編譯錯誤
+  * 若一個 method 標註了 @Override，但該 method 不存在於父類別以上，則會回報編譯錯誤
   * (method 可指為 方法/函數)
 
 ## 零參數-簡單版
 ```python
-def decorate_my_things():
+def my_decoration(target_name):
+    print('my_decoration:target_name:', target_name)
     def no_parameter_overrider():
         print('my_override:no_parameter_overrider: is running')
     # end-of-def
-    return no_parameter_overrider
+    return no_parameter_overrider # 回傳 method 指標
 # end-of-def
 
-@decorate_my_things
+@my_decoration
 class MyInterface:
-    @decorate_my_things
+    @my_decoration
     def say_hello_world(self):
         print('Hello, World!')
     # end-of-def
 # end-of-class
+```
+
+執行結果：
+```
+my_decoration:target_name: <function MyInterface.say_hello_world at 0x7f51c859b598>
+my_decoration:target_name: <class '__main__.MyInterface'>
 ```
