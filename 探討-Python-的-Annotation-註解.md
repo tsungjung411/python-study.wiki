@@ -12,17 +12,23 @@
   * (method 可指為 方法/函數)
 
 　
-## 零參數-簡單版
+## 簡單版1-Case1: 零參數
 ```python
-def my_decoration(target_name):
-    print('my_decoration:target_name:', target_name)
-    def no_parameter_overrider():
-        print('my_override:no_parameter_overrider: is running')
+def my_decoration(target): 
+    # target: 
+    #    Case1: 若「標註」沒有參數，內容值為「被標註者本身」
+    #    Case2: 若「標註」有參數，內容值為「該標註所傳入的參數」（如同一般函數的參數定義與處理）
+    print('my_decoration:target:', target) 
+    
+    def my_overrider(target):
+        # 同上，
+        # Case1: 若「標註」沒有參數，此函數無作用
+        # Case2: 若「標註」有參數，內容值為「被標註者本身」
+        print('my_decoration: my_overrider: target: ', target)
     # end-of-def
-    return no_parameter_overrider # 回傳 method 指標
+    return my_overrider # 回傳 method 指標
 # end-of-def
 
-@my_decoration
 class MyInterface:
     @my_decoration
     def say_hello_world(self):
@@ -33,10 +39,40 @@ class MyInterface:
 
 執行結果：
 ```
-my_decoration:target_name: <function MyInterface.say_hello_world at 0x7f51c859b598>
-my_decoration:target_name: <class '__main__.MyInterface'>
+my_decoration:target: <function MyInterface.say_hello_world at 0x7f51c85737b8>
 ```
 
+　
+## 簡單版2-Case2: 有參數
+```python
+def my_decoration(target): 
+    # target: 
+    #    Case1: 若「標註」沒有參數，內容值為「被標註者本身」
+    #    Case2: 若「標註」有參數，內容值為「該標註所傳入的參數」（如同一般函數的參數定義與處理）
+    print('my_decoration:target:', target) 
+    
+    def my_overrider(target):
+        # 同上，
+        # Case1: 若「標註」沒有參數，此函數無作用
+        # Case2: 若「標註」有參數，內容值為「被標註者本身」
+        print('my_decoration: my_overrider: target: ', target)
+    # end-of-def
+    return my_overrider # 回傳 method 指標
+# end-of-def
+
+class MyInterface:
+    @my_decoration('my_python')
+    def say_hello_world(self):
+        print('Hello, World!')
+    # end-of-def
+# end-of-class
+```
+
+執行結果：
+```
+my_decoration:target: my_python
+my_decoration: my_overrider: target:  <function MyInterface.say_hello_world at 0x7f51c8597378>
+```
 　
 ## 實作 Java 的 @Override
 ```python
@@ -88,7 +124,8 @@ AssertionError                            Traceback (most recent call last)
 AssertionError: the method '<function MyObject.print_hello_world at 0x7f51c859b158>' does not exist in MyInterface
 ```
 
-
+　
 ## 參考資料
 * [In Python, how do I indicate I'm overriding a method?](https://stackoverflow.com/questions/1167617/in-python-how-do-i-indicate-im-overriding-a-method)
 * [基于 Python 3 新增的函数注解语法，实现参数类型检查功能](https://mozillazg.com/2016/01/python-function-argument-type-check-base-on-function-annotations.html)
+* [What is the difference between !r and %r in Python?](https://stackoverflow.com/questions/33097143/what-is-the-difference-between-r-and-r-in-python)
