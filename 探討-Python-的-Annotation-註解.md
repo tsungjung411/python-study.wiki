@@ -135,7 +135,7 @@ isabstract(MyObject): True (需要透過 @override 去檢查 class 的 method �
 
 補充說明：
 * 實作 abstract 不簡單，需要檢查所有父類別的 abstract method，是否已經都被實作
-* 簡單方法處理，直接在 class 上加一個底線，如 ```class _xxx```，區分是否是 abstarct class 或是 base class
+* 簡單方法處理，直接在 class 上加一個底線（自己斷定是否可被實體化），如 ```class _xxx```，來區分是否是 abstarct class (base class)，以滿足 @abstract 的需求
 　
 
 　
