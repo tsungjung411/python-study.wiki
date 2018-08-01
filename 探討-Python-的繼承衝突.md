@@ -1,0 +1,54 @@
+
+## 繼承的衝突
+```python
+class A:
+    def print(self):
+        print('call A.print()')
+    # end-of-def
+# end-of-class
+        
+class B:
+    def print(self):
+        print('call B.print()')
+    # end-of-def
+# end-of-class
+
+class C1(A,B):
+    pass
+# end-of-class
+
+class C2(B,A):
+    pass
+# end-of-class
+
+c = C1()
+c.print()
+c = C2()
+c.print()
+
+print('\n呼叫順序：')
+from pprint import pprint
+pprint(C1.mro())
+pprint(C2.mro())
+```
+
+執行結果：
+```
+call A.print()
+call B.print()
+
+呼叫順序：
+[<class '__main__.C1'>,
+ <class '__main__.A'>,
+ <class '__main__.B'>,
+ <class 'object'>]
+[<class '__main__.C2'>,
+ <class '__main__.B'>,
+ <class '__main__.A'>,
+ <class 'object'>]
+```
+
+說明：
+* 越靠近 class 名稱，優先權最高
+* class C1(A, B), A 距離 C1 最近，先呼叫 A 的 print 方法
+* class C2(B, A), B 距離 C2 最近，先呼叫 B 的 print 方法
