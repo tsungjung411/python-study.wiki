@@ -52,3 +52,8 @@ call B.print()
 * 越靠近 class 名稱，優先權最高
 * class C1(A, B), A 距離 C1 最近，先呼叫 A 的 print 方法
 * class C2(B, A), B 距離 C2 最近，先呼叫 B 的 print 方法
+
+<br>
+
+## 其他參考資料
+* [Python的方法解析顺序(MRO)](http://hanjianwei.com/2013/07/25/python-mro/) 
