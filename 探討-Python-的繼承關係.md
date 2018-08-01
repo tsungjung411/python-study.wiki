@@ -164,12 +164,27 @@ c = C1()
 c.print()
 c = C2()
 c.print()
+
+print('\n呼叫順序：')
+from pprint import pprint
+pprint(C1.mro())
+pprint(C2.mro())
 ```
 
 執行結果：
 ```
 call A.print()
 call B.print()
+
+呼叫順序：
+[<class '__main__.C1'>,
+ <class '__main__.A'>,
+ <class '__main__.B'>,
+ <class 'object'>]
+[<class '__main__.C2'>,
+ <class '__main__.B'>,
+ <class '__main__.A'>,
+ <class 'object'>]
 ```
 
 說明：
