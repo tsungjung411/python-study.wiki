@@ -57,3 +57,7 @@ call B.print()
 
 ## 其他參考資料
 * [Python的方法解析顺序(MRO)](http://hanjianwei.com/2013/07/25/python-mro/) 
+
+## 關鍵字
+* 方法解析順序, Method Resolution Order, MRO
+* 繼承, inherit, inheritance
