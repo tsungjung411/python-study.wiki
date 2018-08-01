@@ -135,6 +135,36 @@ forward(x=1,y=2,z=3,w=4):  {'z': 3, 'w': 4, 'x': 1, 'y': 2}
   * 實際上，Python 並無「多載(overloading)」功能，而是透過「兩顆星**」來達到一樣的目的
   * Python 只有一個函數統一窗口，不像 Java 那樣有多個函數窗口
 
+<br>
+
+## 關於「一顆星*」的各種 API 銜接範例
+```python
+class Math:
+    def sum(*x): # 將帶進入的引數收合起來，成為 x (tuple)
+        total = 0
+        for xx in x:
+            total += xx
+        return total
+    # end-of-def
+# end-of-class
+
+print("Math.sum(1,2,3,4,5) = ", Math.sum(1,2,3,4,5))
+
+x_list = [1,2,3,4,5] # 型別是 list
+print("Math.sum(*x_list) = ", Math.sum(*x_list)) # x_list 需要展開
+
+def get_x():
+    return 1,2,3,4,5 # 回傳值型別是 tuple
+# end-of-def
+print("Math.sum(*get_x()) = ", Math.sum(*get_x())) # get_x() 的回傳值，需要展開
+```
+
+執行結果：
+```
+Math.sum(1,2,3,4,5) =  15
+Math.sum(*x_list) =  15
+Math.sum(*get_x()) =  15
+```
 
 <br>
 <br>
