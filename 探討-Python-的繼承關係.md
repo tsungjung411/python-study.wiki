@@ -133,3 +133,46 @@ C.self.__name6: X (執行時期宣告，不能被繼承下來，因為它宣告�
 * [補充] 有些語言宣告(declaration)是指「定義變數型別」，定義(definiation)是指「定義變數型別 + 初始化參數」，這邊的宣告單純指「定義物件成員」
 * 可以看出，`__field` 不管是宣告在 class 上, 還是 self 上，都無法存取。它是私有的，只有「宣告者」在自己的 class 內部可以存取。
 * 宣告在 self 上，不管是 `field` 還是 `_field`，都無法被繼承下來的（因為屬性是 runtime 掛上去的，當然不會出現在子類別），只有需告在 class 才能夠被繼承下來。
+
+
+<br>
+<br>
+
+## 繼承的衝突
+```python
+class A:
+    def print(self):
+        print('call A.print()')
+    # end-of-def
+# end-of-class
+        
+class B:
+    def print(self):
+        print('call B.print()')
+    # end-of-def
+# end-of-class
+
+class C1(A,B):
+    pass
+# end-of-class
+
+class C2(B,A):
+    pass
+# end-of-class
+
+c = C1()
+c.print()
+c = C2()
+c.print()
+```
+
+執行結果：
+```
+call A.print()
+call B.print()
+```
+
+說明：
+* 越靠近 class 名稱，優先權最高
+* class C1(A, B), A 距離 C1 最近，先呼叫 A 的 print 方法
+* class C2(B, A), B 距離 C2 最近，先呼叫 B 的 print 方法
