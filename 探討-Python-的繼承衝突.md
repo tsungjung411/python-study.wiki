@@ -1,5 +1,5 @@
 
-## 繼承的衝突
+## 繼承的衝突-範例一
 ```python
 class A:
     def print(self):
@@ -52,6 +52,63 @@ call B.print()
 * 越靠近 class 名稱，優先權最高
 * class C1(A, B), A 距離 C1 最近，先呼叫 A 的 print 方法
 * class C2(B, A), B 距離 C2 最近，先呼叫 B 的 print 方法
+
+<br>
+
+## 繼承的衝突-範例二
+```python
+class A:
+    def print(self):
+        print('call A.print()')
+    # end-of-def
+# end-of-class
+        
+class B(A):
+    def print(self):
+        print('call B1.print()')
+    # end-of-def
+# end-of-class
+
+class C(A):
+    pass
+# end-of-class
+
+class D1(B, C):
+    pass
+# end-of-class
+
+class D2(C,B):
+    pass
+# end-of-class
+
+d = D1()
+d.print()
+d = D2()
+d.print()
+
+print('\n呼叫順序：')
+from pprint import pprint
+pprint(D1.mro())
+pprint(D2.mro())
+```
+
+執行結果：
+```
+call B1.print()
+call B1.print()
+
+呼叫順序：
+[<class '__main__.D1'>,
+ <class '__main__.B'>,
+ <class '__main__.C'>,
+ <class '__main__.A'>,
+ <class 'object'>]
+[<class '__main__.D2'>,
+ <class '__main__.C'>,
+ <class '__main__.B'>,
+ <class '__main__.A'>,
+ <class 'object'>]
+```
 
 <br>
 
