@@ -147,6 +147,12 @@ print(inspect.getmro(D2))
 
 <br>
 
+## 一篇拓撲排序演算法的介紹，非常值得一看：
+* [你真的理解 Python 中 MRO 算法嗎？](https://read01.com/zh-tw/kRkykj.html)
+> 對一個有向無環圖(Directed Acyclic Graph簡稱DAG)G進行拓撲排序，是將G中所有頂點排成一個線性序列，使得圖中任意一對頂點u和v，若邊(u,v)∈E(G)，則u在線性序列中出現在v之前。通常，這樣的線性序列稱為滿足拓撲次序(Topological Order)的序列，簡稱拓撲序列。簡單的說，由某個集合上的一個偏序得到該集合上的一個全序，這個操作稱之為拓撲排序。
+
+<br>
+
 ## 其他參考資料
 * [Python的方法解析顺序(MRO)](http://hanjianwei.com/2013/07/25/python-mro/) 
 
