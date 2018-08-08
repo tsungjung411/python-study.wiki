@@ -112,6 +112,41 @@ call B1.print()
 
 <br>
 
+## Python 3: 印出 MRO 的幾個方法
+```python
+class A: pass
+class B(A): pass
+class C(A): pass
+class D1(B,C): pass
+class D2(C,B): pass
+
+import pprint
+pprint.pprint(D1.mro())
+pprint.pprint(D2.mro())
+
+import inspect
+print(inspect.getmro(D1))
+print(inspect.getmro(D2))
+```
+
+執行結果：
+```
+[<class '__main__.D1'>,
+ <class '__main__.B'>,
+ <class '__main__.C'>,
+ <class '__main__.A'>,
+ <class 'object'>]
+[<class '__main__.D2'>,
+ <class '__main__.C'>,
+ <class '__main__.B'>,
+ <class '__main__.A'>,
+ <class 'object'>]
+(<class '__main__.D1'>, <class '__main__.B'>, <class '__main__.C'>, <class '__main__.A'>, <class 'object'>)
+(<class '__main__.D2'>, <class '__main__.C'>, <class '__main__.B'>, <class '__main__.A'>, <class 'object'>)
+```
+
+<br>
+
 ## 其他參考資料
 * [Python的方法解析顺序(MRO)](http://hanjianwei.com/2013/07/25/python-mro/) 
 
