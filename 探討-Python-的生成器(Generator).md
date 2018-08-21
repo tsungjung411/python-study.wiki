@@ -1,11 +1,54 @@
 ## 為什麽我們需要生成器(Generator)
 * 若使用 for 迴圈，一般只能使用 range(...), enumerate(...)。<br>若使用 range(100000)，則會產生 100000 個整數的清單，太佔記憶體空間了
-* 若改用 while 迴圈控制，自己控制 i=i+1 就可以不需要 generator
+* 若改用 while 迴圈控制，自己控制 i=i+1，就可以不需要 generator 了吧？
 * 但是如果把 while 的迴圈控制，打包成一個小函數，讓可讀性高一點，這時候 generator 就派上用場
 
 <br>
 
 ## 生成器(Generator)的簡易範例
+程式碼：
+```python
+even_list = [even for even in range(2,20,2)]
+print('from the even list: ')
+for even in even_list:
+    print(even)
+# end-of-for
+
+even_generator = (even for even in range(2,20,2))
+print('from the even generator: ')
+for even in even_generator:
+    print(even)
+# end-of-for
+
+```
+
+執行結果：
+```
+from the even list: 
+2
+4
+6
+8
+10
+12
+14
+16
+18
+from the even generator: 
+2
+4
+6
+8
+10
+12
+14
+16
+18
+```
+
+<br>
+
+## 生成器(Generator)的複雜範例
 程式碼：
 ```python
 def from_to(start, end):
