@@ -1,7 +1,7 @@
 ## 為什麽我們需要生成器(Generator)
-* 若使用 for 迴圈，一般只能使用 range(...), enumerate(...)。<br>若使用 range(100000)，則會產生 100000 個整數的清單，太佔記憶體空間了
-* 若改用 while 迴圈控制，自己控制 i=i+1，就可以不需要 generator 了吧？
-* 但是如果把 while 的迴圈控制，打包成一個小函數，讓可讀性高一點，這時候 generator 就派上用場
+* 若使用 for 迴圈，一般只能使用 range(...), enumerate(...)。<br>若使用 range(100000)，則會產生 100000 個整數的清單，太佔記憶體空間了<br><br>
+* 若改用 while 迴圈控制，自己控制 i=i+1，就可以不需要 generator 了吧？<br>看起來是，所以感覺 generator 是多餘的？<br><br>
+* 但是如果把 while 的迴圈控制，打包成一個小函數，讓程式碼的可讀性高一點，這時候 generator 就派上用場
 
 <br>
 
@@ -78,14 +78,13 @@ for idx in from_to(10, 20):
 18
 19
 ```
-可以不用一次產生所有的整數，因此可以省去記體的空間
+可以不用一次產生所有的整數，因此可以省去記憶體的空間
 
 <br>
 
 ## 如何測試與設計「複雜」的生成器(Generator)？
 * 先用 print 輸出，測試沒問題，再把 print 換成 yield
 
-<br>
 程式碼：
 ```python
 def from_to(start, end):
@@ -113,6 +112,13 @@ from_to(10, 20)
 18
 19
 ```
+
+<br>
+
+## 生成器(Generator)的真正核心精神
+* 可以逐步生成下一個迭代的參數
+
+<br>
 
 ## 參考文章
 * [Python 2.7 生成器](https://www.liaoxuefeng.com/wiki/001374738125095c955c1e6d8bb493182103fac9270762a000/00138681965108490cb4c13182e472f8d87830f13be6e88000)
