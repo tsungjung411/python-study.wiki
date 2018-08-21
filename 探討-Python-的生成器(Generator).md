@@ -1,7 +1,7 @@
 ## 為什麽我們需要生成器(Generator)
 * 若使用 for 迴圈，一般只能使用 range(...), enumerate(...)。<br>若使用 range(100000)，則會產生 100000 個整數的清單，太佔記憶體空間了<br><br>
 * 若改用 while 迴圈控制，自己控制 i=i+1，就可以不需要 generator 了吧？<br>看起來是，所以感覺 generator 是多餘的？<br><br>
-* 但是如果把 while 的迴圈控制，打包成一個小函數，讓程式碼的可讀性高一點，這時候 generator 就派上用場
+* 但是如果把 while 的迴圈控制，打包成一個小函數，讓程式碼的可讀性高一點(Model 複雜產生元素, View 負責顯示)，這時候 generator 就派上用場
 
 <br>
 
@@ -111,6 +111,51 @@ from_to(10, 20)
 17
 18
 19
+```
+
+<br>
+
+## 透過生成器(Generator)，讓程式碼可讀性變高的範例
+* Model 複雜產生元素, View 負責顯示
+
+程式碼：
+```python
+# Model part
+def fib(max):
+    '''
+    費波那西數列(Fibonacci Sequence)
+    idx: 0, 1, 2, 3, 4, 5, 6
+    fib: 0, 1, 1, 2, 3, 5, 8
+    '''
+    n, a, b = 0, 0, 1
+    while a <= max:
+        # print('[{}] {}'.format(n, a))
+        yield a
+        a, b = b, a + b
+        n = n + 1
+    # end-of-while
+# end-of-def
+
+# View part
+for n in fib(100):
+    print(n)
+# end-of-def
+``` 
+
+執行結果：
+```
+0
+1
+1
+2
+3
+5
+8
+13
+21
+34
+55
+89
 ```
 
 <br>
