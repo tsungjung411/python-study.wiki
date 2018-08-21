@@ -60,6 +60,7 @@ def from_to(start, end):
     # end-of-while
 # end-of-def
 
+# 呼叫 from_to 生成器
 for idx in from_to(10, 20):
     print(idx)
 # end-of-for
