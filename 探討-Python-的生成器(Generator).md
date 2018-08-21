@@ -14,6 +14,7 @@ for even in even_list:
     print(even)
 # end-of-for
 
+# 把上述的 [...] 直接換成 (...)，就是一個 generator
 even_generator = (even for even in range(2,20,2))
 print('from the even generator: ')
 for even in even_generator:
@@ -54,8 +55,8 @@ from the even generator:
 def from_to(start, end):
     idx = start
     while idx < end:
-        yeild idx # 執行後，後續的執行會暫停，並回傳 idx
-        idx = idx +1
+        yield idx  # 執行後，後續的執行會暫停，並回傳 idx
+        idx = idx + 1
     # end-of-while
 # end-of-def
 
@@ -95,6 +96,7 @@ def from_to(start, end):
     # end-of-while
 # end-of-def
 
+# 呼叫 from_to 函數
 from_to(10, 20)
 ``` 
 
@@ -112,3 +114,5 @@ from_to(10, 20)
 19
 ```
 
+## 參考文章
+* [Python 2.7 生成器](https://www.liaoxuefeng.com/wiki/001374738125095c955c1e6d8bb493182103fac9270762a000/00138681965108490cb4c13182e472f8d87830f13be6e88000)
