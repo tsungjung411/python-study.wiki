@@ -81,7 +81,7 @@ B: str: My name is Apple  <--- class B 將 __str__ 覆寫掉了
 
 ## == indexing ==
 > TypeError: 'A' object does not support indexing
-<br>實作 indexing，才可以透過陣列方式取值，如 A[0], A['name']
+<br>實作 indexing，才可以透過陣列索引方式，取得某個值，如 A[0], A['name']
 
 ```python
 class FruitList:
@@ -95,12 +95,12 @@ class FruitList:
     # end-of-def
     
     def __getitem__(self, key):
-        print('call __getitem__({})'.format(str(key)))
+        print('call __getitem__({})'.format(repr(key)))
         return self.__list[key]
     # end-of-def
     
     def __setitem__(self, key, value):
-        print('call __setitem__({}, {})'.format(str(key), str(value)))
+        print('call __setitem__({}, {})'.format(repr(key), repr(value)))
         self.__list[key] = value
     # end-of-def
     
@@ -143,7 +143,7 @@ call __getitem__(0)
 fruits[0] =  Apple
 
 測試陣列元素寫入：fruits[0] = 'Avocado'
-call __setitem__(0, Avocado)
+call __setitem__(0, 'Avocado')
 ['Avocado', 'Banana', 'Cherry']
 
 測試陣列元素刪除：del fruits[2]
@@ -153,3 +153,79 @@ After deleing 'Cherry', the list is ['Avocado', 'Banana']
 
 參考資料：
 * [Implement list-like index access in Python](https://stackoverflow.com/questions/6486387/implement-list-like-index-access-in-python)
+
+<br>
+
+## == sliceable / subscriptable ==
+> TypeError: 'A' object is not subscriptable
+<br>實作 indexing，才可以透過陣列索引方式，取得某個區間，如 A[1:3], A[-1]
+
+```python
+class FruitList:
+    def __init__(self):
+        self.__list = list()
+    # end-of-def
+    
+    def __delitem__(self, key):
+        print('call __delitem__()')
+        del self.__list[key]
+    # end-of-def
+    
+    def __getitem__(self, key):
+        print('call __getitem__({})'.format(repr(key)))
+        if type(key) == slice:
+            # stop: exclusive
+            return self.__list[key.start : key.stop]
+        else:
+            return self.__list[key]
+        # end-of-if
+    # end-of-def
+    
+    def __setitem__(self, key, value):
+        print('call __setitem__({}, {})'.format(repr(key), repr(value)))
+        self.__list[key] = value
+    # end-of-def
+    
+    def add(self, value):    
+        self.__list.append(value)
+    # end-of-def
+    
+    def __str__(self):
+        return str(self.__list)
+    # end-of-def
+# end-of-class
+```
+
+執行範例：
+```python
+fruits = FruitList()
+fruits.add('Apple')
+fruits.add('Banana')
+fruits.add('Cherry')
+fruits.add('Durian')
+fruits.add('Eggplant')
+print(fruits)
+
+print('\n測試陣列區間元素讀取：fruits[1:4]')
+print(fruits[1:4])
+
+print('\n測試陣列區間元素讀取：fruits[3:]')
+print(fruits[3:])
+```
+
+執行結果：
+```
+['Apple', 'Banana', 'Cherry', 'Durian', 'Eggplant']
+
+測試陣列區間元素讀取：fruits[1:4]
+call __getitem__(slice(1, 4, None))
+['Banana', 'Cherry', 'Durian']
+
+測試陣列區間元素讀取：fruits[3:]
+call __getitem__(slice(3, None, None))
+['Durian', 'Eggplant']
+```
+
+參考資料：
+* [Implement list-like index access in Python](https://stackoverflow.com/questions/6486387/implement-list-like-index-access-in-python)
+* [Python: Implementing slicing in __getitem__](https://stackoverflow.com/questions/2936863/python-implementing-slicing-in-getitem)
