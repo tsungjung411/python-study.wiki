@@ -1,5 +1,5 @@
-1. [repr](#repr)
-2. [str](#str)
+1. [repr](#-repr-)
+2. [str](#-str-)
 
 ## == repr ==
 > 給「套件開發人員」用的低階輸出
