@@ -170,12 +170,11 @@ class FruitList2(FruitList):
         print('call __getitem__({})'.format(repr(key)))
         if type(key) == slice:
             # stop: exclusive
-            return self.__list[key.start : key.stop]
+            return self._list[key.start : key.stop]
         else:
-            return self.__list[key]
+            return self._list[key]
         # end-of-if
     # end-of-def
-    
 # end-of-class
 ```
 
@@ -220,44 +219,19 @@ call __getitem__(slice(3, None, None))
 <br>實作 ```__contains```，才可以有效使用 in 運算子，如 'Coconut' in fruits
 
 ```python
-class FruitList:
-    def __init__(self):
-        self.__list = list()
-    # end-of-def
+# use above class FruitList2
+class FruitList3(FruitList2):
     
-    def __delitem__(self, key):
-        print('call __delitem__()')
-        del self.__list[key]
-    # end-of-def
-    
-    def __getitem__(self, key):
-        print('call __getitem__({})'.format(repr(key)))
-        if type(key) == slice:
-            # stop: exclusive
-            return self.__list[key.start : key.stop]
-        else:
-            return self.__list[key]
-        # end-of-if
-    # end-of-def
-    
-    def __setitem__(self, key, value):
-        print('call __setitem__({}, {})'.format(repr(key), repr(value)))
-        self.__list[key] = value
-    # end-of-def
-    
-    def add(self, value):    
-        self.__list.append(value)
-    # end-of-def
-    
-    def __str__(self):
-        return str(self.__list)
+    def __contains__(self, item):
+        print('call __contains__({})'.format(repr(item)))
+        return item in self._list
     # end-of-def
 # end-of-class
 ```
 
 執行範例：
 ```python
-fruits = FruitList()
+fruits = FruitList3()
 fruits.add('Apple')
 fruits.add('Banana')
 fruits.add('Cherry')
@@ -265,26 +239,63 @@ fruits.add('Durian')
 fruits.add('Eggplant')
 print(fruits)
 
-print('\n測試陣列區間元素讀取：fruits[1:4]')
-print(fruits[1:4])
-
-print('\n測試陣列區間元素讀取：fruits[3:]')
-print(fruits[3:])
+print()
+print("'Cherry' in fruits: ", 'Cherry' in fruits)
+print("'Coconut' in fruits:", 'Coconut' in fruits)
 ```
 
 執行結果：
 ```
 ['Apple', 'Banana', 'Cherry', 'Durian', 'Eggplant']
 
-測試陣列區間元素讀取：fruits[1:4]
-call __getitem__(slice(1, 4, None))
-['Banana', 'Cherry', 'Durian']
+call __contains__('Cherry')
+'Cherry' in fruits:  True
+call __contains__('Coconut')
+'Coconut' in fruits: False
+```
 
-測試陣列區間元素讀取：fruits[3:]
-call __getitem__(slice(3, None, None))
-['Durian', 'Eggplant']
+<br>
+
+若沒有實作 ```__contains__```，但有實作 ```__getitem__```，則原始 ```__contains__```API 會循序呼叫 ```__getitem__```
+```python
+# use above class FruitList2
+class FruitList4(FruitList2):
+    pass
+# end-of-class
+```
+
+執行範例：
+```python
+fruits = FruitList4()
+fruits.add('Apple')
+fruits.add('Banana')
+fruits.add('Cherry')
+fruits.add('Durian')
+fruits.add('Eggplant')
+print(fruits)
+
+print()
+print("'Cherry' in fruits: ", 'Cherry' in fruits)
+print("'Coconut' in fruits:", 'Coconut' in fruits)
+```
+
+執行結果：
+```
+['Apple', 'Banana', 'Cherry', 'Durian', 'Eggplant']
+
+call __getitem__(0)
+call __getitem__(1)
+call __getitem__(2)
+'Cherry' in fruits:  True
+call __getitem__(0)
+call __getitem__(1)
+call __getitem__(2)
+call __getitem__(3)
+call __getitem__(4)
+call __getitem__(5)
+'Coconut' in fruits: False
 ```
 
 參考資料：
-* [Implement list-like index access in Python](https://stackoverflow.com/questions/6486387/implement-list-like-index-access-in-python)
-* [Python: Implementing slicing in __getitem__](https://stackoverflow.com/questions/2936863/python-implementing-slicing-in-getitem)
+* [Override Python's 'in' operator?](https://stackoverflow.com/questions/2217001/override-pythons-in-operator)
+* [object.__contains__(self, item)](https://docs.python.org/3/reference/datamodel.html#object.__contains__)
