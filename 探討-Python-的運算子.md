@@ -28,6 +28,7 @@ repr: [Debug] My name is Apple
 repr: [Debug] My name is Apple
 ```
 
+<br>
 
 ## == str ==
 > 給「套件使用人員」用的高階輸出
@@ -76,3 +77,79 @@ B: str: My name is Apple  # class B 將 __str__ 覆寫掉了
 B: str: My name is Apple  # class B 將 __str__ 覆寫掉了
 ```
 
+<br>
+
+## == indexing ==
+> TypeError: 'A' object does not support indexing
+<br>實作 indexing，才可以透過陣列方式取值，如 A[0], A['name']
+
+```python
+class FruitList:
+    def __init__(self):
+        self.__list = list()
+    # end-of-def
+    
+    def __delitem__(self, key):
+        print('call __delitem__()')
+        del self.__list[key]
+    # end-of-def
+    
+    def __getitem__(self, key):
+        print('call __getitem__({})'.format(str(key)))
+        return self.__list[key]
+    # end-of-def
+    
+    def __setitem__(self, key, value):
+        print('call __setitem__({}, {})'.format(str(key), str(value)))
+        self.__list[key] = value
+    # end-of-def
+    
+    def add(self, value):    
+        self.__list.append(value)
+    # end-of-def
+    
+    def __str__(self):
+        return str(self.__list)
+    # end-of-def
+# end-of-class
+```
+
+執行範例：
+```python
+fruits = FruitList()
+fruits.add('Apple')
+fruits.add('Banana')
+fruits.add('Cherry')
+print(fruits)
+
+print('\n測試陣列元素讀取：fruits[0]')
+print('fruits[0] = ', fruits[0])
+
+print("\n測試陣列元素寫入：fruits[0] = 'Avocado'")
+fruits[0] = 'Avocado'
+print(fruits)
+
+print('\n測試陣列元素刪除：del fruits[2]')
+del fruits[2]
+print("After deleing 'Cherry', the list is", fruits)
+```
+
+執行結果：
+```python
+['Apple', 'Banana', 'Cherry']
+
+測試陣列元素讀取：fruits[0]
+call __getitem__(0)
+fruits[0] =  Apple
+
+測試陣列元素寫入：fruits[0] = 'Avocado'
+call __setitem__(0, Avocado)
+['Avocado', 'Banana', 'Cherry']
+
+測試陣列元素刪除：del fruits[2]
+call __delitem__()
+After deleing 'Cherry', the list is ['Avocado', 'Banana']
+```
+
+參考資料：
+* [Implement list-like index access in Python](https://stackoverflow.com/questions/6486387/implement-list-like-index-access-in-python)
