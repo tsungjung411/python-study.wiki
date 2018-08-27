@@ -313,6 +313,7 @@ call __getitem__(5)
 > TypeError: 'A' object is not iterable
 <br>實作 ```__iter__``` 和 ```__next__```，才可以迭代每個項目，如 for fruit in fruits
 
+使用他人的迭代器(iterator)
 ```python
 # use above class FruitList3
 class FruitList5(FruitList3):
@@ -368,6 +369,96 @@ call __iter__()
 [2] 'Cherry'
 [3] 'Durian'
 [4] 'Eggplant'
+```
+
+<br>
+
+使用自己的迭代器(iterator)
+```python
+# use above class FruitList3
+class FruitList5(FruitList3):
+    
+# use above class FruitList3
+class FruitList6(FruitList3):
+    def __iter__(self):
+        print('call __iter__()')
+        self.__cursor_index = 0
+        return self
+    # end-of-for
+    
+    def __next__(self):
+        print('call __next__()', end = ' -> ')
+        if self.__cursor_index < len(self._list):
+            item = self._list[self.__cursor_index]
+            self.__cursor_index += 1
+            return item
+        else:
+            print('<<StopIteration>>')
+            raise StopIteration
+        # end-of-for
+    # end-of-def
+# end-of-class
+```
+
+執行範例：
+```python
+fruits = FruitList6()
+fruits.add('Apple')
+fruits.add('Banana')
+fruits.add('Cherry')
+fruits.add('Durian')
+fruits.add('Eggplant')
+print(fruits)
+
+print()
+for fruit in fruits:
+    print(fruit)
+# end-of-for 
+
+print()
+fruit_iterator = iter(fruits)
+print(next(fruit_iterator)) # Apple
+print(next(fruit_iterator)) # Banana
+print(next(fruit_iterator)) # Cherry
+print(next(fruit_iterator)) # Durian
+print(next(fruit_iterator)) # Eggplant
+print(next(fruit_iterator))
+```
+
+執行結果：
+```
+['Apple', 'Banana', 'Cherry', 'Durian', 'Eggplant']
+
+call __iter__()
+call __next__() -> Apple
+call __next__() -> Banana
+call __next__() -> Cherry
+call __next__() -> Durian
+call __next__() -> Eggplant
+call __next__() -> <<StopIteration>>
+
+call __iter__()
+call __next__() -> Apple
+call __next__() -> Banana
+call __next__() -> Cherry
+call __next__() -> Durian
+call __next__() -> Eggplant
+call __next__() -> <<StopIteration>>
+---------------------------------------------------------------------------
+StopIteration                             Traceback (most recent call last)
+<ipython-input-161-40869dbe38d1> in <module>()
+     19 print(next(fruit_iterator)) # Durian
+     20 print(next(fruit_iterator)) # Eggplant
+---> 21 print(next(fruit_iterator))
+
+<ipython-input-160-d63b9c247ee4> in __next__(self)
+     29         else:
+     30             print('<<StopIteration>>')
+---> 31             raise StopIteration
+     32         # end-of-for
+     33     # end-of-def
+
+StopIteration: 
 ```
 
 參考資料：
