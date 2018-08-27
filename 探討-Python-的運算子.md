@@ -86,30 +86,30 @@ B: str: My name is Apple  <--- class B 將 __str__ 覆寫掉了
 ```python
 class FruitList:
     def __init__(self):
-        self.__list = list()
+        self._list = list()
     # end-of-def
     
     def __delitem__(self, key):
         print('call __delitem__()')
-        del self.__list[key]
+        del self._list[key]
     # end-of-def
     
     def __getitem__(self, key):
         print('call __getitem__({})'.format(repr(key)))
-        return self.__list[key]
+        return self._list[key]
     # end-of-def
     
     def __setitem__(self, key, value):
         print('call __setitem__({}, {})'.format(repr(key), repr(value)))
-        self.__list[key] = value
+        self._list[key] = value
     # end-of-def
     
     def add(self, value):    
-        self.__list.append(value)
+        self._list.append(value)
     # end-of-def
     
     def __str__(self):
-        return str(self.__list)
+        return str(self._list)
     # end-of-def
 # end-of-class
 ```
@@ -161,6 +161,63 @@ After deleing 'Cherry', the list is ['Avocado', 'Banana']
 <br>slice: 片段
 <br>subscript: 下標
 <br>實作 indexing，才可以透過陣列索引方式，取得某個區間，如 A[1:3], A[-1]
+
+```python
+# use above class FruitList
+class FruitList2(FruitList):
+    
+    def __getitem__(self, key):
+        print('call __getitem__({})'.format(repr(key)))
+        if type(key) == slice:
+            # stop: exclusive
+            return self.__list[key.start : key.stop]
+        else:
+            return self.__list[key]
+        # end-of-if
+    # end-of-def
+    
+# end-of-class
+```
+
+執行範例：
+```python
+fruits = FruitList2()
+fruits.add('Apple')
+fruits.add('Banana')
+fruits.add('Cherry')
+fruits.add('Durian')
+fruits.add('Eggplant')
+print(fruits)
+
+print('\n測試陣列區間元素讀取：fruits[1:4]')
+print(fruits[1:4])
+
+print('\n測試陣列區間元素讀取：fruits[3:]')
+print(fruits[3:])
+```
+
+執行結果：
+```
+['Apple', 'Banana', 'Cherry', 'Durian', 'Eggplant']
+
+測試陣列區間元素讀取：fruits[1:4]
+call __getitem__(slice(1, 4, None))
+['Banana', 'Cherry', 'Durian']
+
+測試陣列區間元素讀取：fruits[3:]
+call __getitem__(slice(3, None, None))
+['Durian', 'Eggplant']
+```
+
+參考資料：
+* [Implement list-like index access in Python](https://stackoverflow.com/questions/6486387/implement-list-like-index-access-in-python)
+* [Python: Implementing slicing in __getitem__](https://stackoverflow.com/questions/2936863/python-implementing-slicing-in-getitem)
+
+<br>
+
+## == in / contains ==
+> TypeError: argument of type 'A' is not iterable
+<br>實作 ```__contains```，才可以有效使用 in 運算子，如 'Coconut' in fruits
 
 ```python
 class FruitList:
