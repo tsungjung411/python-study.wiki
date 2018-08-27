@@ -1,5 +1,8 @@
 ## == repr ==
-> 給套件開發人員用的低階輸出
+> 給「套件開發人員」用的低階輸出
+<br>**規則1**：若沒實作 ```__str__```，則原始 API 會轉呼叫 ```__repr__```
+<br>**規則2**：若沒實作 ```__repr__```，則原始 API 會印出記體位址，如 ```<__main__.A object at 0x7f2eec313e10>```
+
 ```python
 class A:
     def __init__(self):
@@ -15,8 +18,8 @@ class A:
 執行範例：
 ```python
 a = A()
-print('repr:', a)
-print('repr:', repr(a))
+print('repr:', repr(a)) 
+print('repr:', a) # 等效於 print('repr:', str(a))
 ```
 
 執行結果：
@@ -27,7 +30,10 @@ repr: [Debug] My name is Apple
 
 
 ## == str ==
-> 給套件使用人員用的高階輸出
+> 給「套件使用人員」用的高階輸出
+<br>**規則1**：若沒實作 ```__str__```，則原始 API 會轉呼叫 ```__repr__```
+<br>**規則2**：若沒實作 ```__repr__```，則原始 API 會印出記體位址，如 ```<__main__.A object at 0x7f2eec313e10>```
+
 ```python
 class A:
     def __init__(self):
@@ -50,19 +56,23 @@ class B(A):
 ```python
 a = A()
 b = B()
-print('repr:', a)
-print('repr:', repr(a))
-print('repr:', b)
-print('repr:', repr(b))
-print('str:', a)
-print('str:', str(a))
-print('str:', b)
-print('str:', str(b))
+print('A: repr:', repr(a))
+print('A: str:', str(a))
+print('A: str:', a) # eq: str(a)
+print('------------------------------')
+print('B: repr:', repr(b))
+print('B: str:', str(b))
+print('B: str:', b)
 ```
 
 執行結果：
 ```python
-repr: My name is Apple
-repr: My name is Apple
+A: repr: [Debug] My name is Apple
+A: str: [Debug] My name is Apple  # class A 並沒有覆寫 __str__
+A: str: [Debug] My name is Apple  # class A 並沒有覆寫 __str__
+#-----------------------------------------------------------
+B: repr: [Debug] My name is Apple
+B: str: My name is Apple  # class B 將 __str__ 覆寫掉了
+B: str: My name is Apple  # class B 將 __str__ 覆寫掉了
 ```
 
