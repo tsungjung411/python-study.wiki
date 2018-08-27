@@ -1,5 +1,8 @@
 1. [repr](#-repr-)
 2. [str](#-str-)
+3. [indexing](#-indexing-)
+4. [sliceable / subscriptable](#-sliceable / subscriptable-)
+5. [in / contains](#-in / contains-)
 
 ## == repr ==
 > 給「套件開發人員」用的低階輸出
