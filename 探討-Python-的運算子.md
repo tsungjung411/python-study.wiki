@@ -31,17 +31,17 @@ repr: [Debug] My name is Apple
 ```python
 class A:
     def __init__(self):
-        self.__name = 'Apple'
+        self._name = 'Apple'
     # end-of-def
     
     def __repr__(self):
-        return '[Debug] My name is ' + self.__name
+        return '[Debug] My name is ' + self._name
     # end-of-def
 # end-of-class
     
 class B(A):
     def __str__(self):
-        return 'My name is ' + self.__name
+        return 'My name is ' + self._name
     # end-of-def
 # end-of-class
 ```
