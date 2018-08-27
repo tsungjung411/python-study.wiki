@@ -23,7 +23,7 @@ print('repr:', a) # 等效於 print('repr:', str(a))
 ```
 
 執行結果：
-```python
+```
 repr: [Debug] My name is Apple
 repr: [Debug] My name is Apple
 ```
@@ -67,14 +67,14 @@ print('B: str:', b)
 ```
 
 執行結果：
-```python
+```
 A: repr: [Debug] My name is Apple
-A: str: [Debug] My name is Apple  # class A 並沒有覆寫 __str__
-A: str: [Debug] My name is Apple  # class A 並沒有覆寫 __str__
-#-----------------------------------------------------------
+A: str: [Debug] My name is Apple  <--- class A 並沒有覆寫 __str__
+A: str: [Debug] My name is Apple  <--- class A 並沒有覆寫 __str__
+----------------------------------------------------------------
 B: repr: [Debug] My name is Apple
-B: str: My name is Apple  # class B 將 __str__ 覆寫掉了
-B: str: My name is Apple  # class B 將 __str__ 覆寫掉了
+B: str: My name is Apple  <--- class B 將 __str__ 覆寫掉了
+B: str: My name is Apple  <--- class B 將 __str__ 覆寫掉了
 ```
 
 <br>
@@ -135,7 +135,7 @@ print("After deleing 'Cherry', the list is", fruits)
 ```
 
 執行結果：
-```python
+```
 ['Apple', 'Banana', 'Cherry']
 
 測試陣列元素讀取：fruits[0]
