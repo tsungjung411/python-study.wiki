@@ -1,8 +1,9 @@
 1. [repr](#-repr-)
 2. [str](#-str-)
 3. [indexing](#-indexing-)
-4. [sliceable / subscriptable](#-sliceable / subscriptable-)
-5. [in / contains](#-in / contains-)
+4. [sliceable / subscriptable](#-sliceable--subscriptable-)
+5. [in / contains](#-in--contains-)
+6. [iterable](#-iterable-)
 
 ## == repr ==
 > 給「套件開發人員」用的低階輸出
@@ -222,7 +223,7 @@ call __getitem__(slice(3, None, None))
 
 ## == in / contains ==
 > TypeError: argument of type 'A' is not iterable
-<br>實作 ```__contains```，才可以有效使用 in 運算子，如 'Coconut' in fruits
+<br>實作 ```__contains__```，才可以有效使用 in 運算子，如 'Coconut' in fruits
 
 ```python
 # use above class FruitList2
@@ -305,3 +306,69 @@ call __getitem__(5)
 參考資料：
 * [Override Python's 'in' operator?](https://stackoverflow.com/questions/2217001/override-pythons-in-operator)
 * [object.__contains__(self, item)](https://docs.python.org/3/reference/datamodel.html#object.__contains__)
+
+<br>
+
+## == iterable ==
+> TypeError: 'A' object is not iterable
+<br>實作 ```__iter__``` 和 ```__next__```，才可以迭代每個項目，如 for fruit in fruits
+
+```python
+# use above class FruitList3
+class FruitList5(FruitList3):
+    
+    def __iter__(self):
+        print('call __iter__()')
+        
+        # Wrong usage
+        # iter() returned non-iterator of type 'list'
+        #return self._list
+        
+        # Correct usage
+        return iter(self._list)
+    # end-of-for
+# end-of-class
+```
+
+執行範例：
+```python
+fruits = FruitList5()
+fruits.add('Apple')
+fruits.add('Banana')
+fruits.add('Cherry')
+fruits.add('Durian')
+fruits.add('Eggplant')
+print(fruits)
+
+print()
+for fruit in fruits:
+    print(fruit)
+# end-of-for 
+
+print()
+for idx, fruit in enumerate(fruits):
+    print('[{}] {}'.format(str(idx), repr(fruit)))
+# end-of-for 
+```
+
+執行結果：
+```
+['Apple', 'Banana', 'Cherry', 'Durian', 'Eggplant']
+
+call __iter__()
+Apple
+Banana
+Cherry
+Durian
+Eggplant
+
+call __iter__()
+[0] 'Apple'
+[1] 'Banana'
+[2] 'Cherry'
+[3] 'Durian'
+[4] 'Eggplant'
+```
+
+參考資料：
+* [Build a Basic Python Iterator](https://stackoverflow.com/questions/19151/build-a-basic-python-iterator)
