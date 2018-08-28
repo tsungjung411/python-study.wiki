@@ -167,8 +167,8 @@ After deleing 'Cherry', the list is ['Avocado', 'Banana']
 
 ## == sliceable / subscriptable ==
 > TypeError: 'A' object is not subscriptable
-<br>slice: 片段
-<br>subscript: 下標
+<br> - slice: 片段
+<br> - subscript: 下標
 <br>實作 indexing，才可以透過陣列索引方式，取得某個區間，如 A[1:3], A[-1]
 
 ```python
