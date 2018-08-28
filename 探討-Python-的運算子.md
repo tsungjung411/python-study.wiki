@@ -468,7 +468,7 @@ StopIteration:
 <br>
 
 ## == len ==
-> 回傳物件所有的元素個數
+> 回傳「某個物件」所擁有的元素之個數
 
 ```python
 class A:
@@ -485,7 +485,7 @@ class A:
 執行範例：
 ```python
 a = A('Apple')
-b = B('Banana')
+b = A('Banana')
 print('len(a):', len(a))
 print('len(b):', len(b))
 ```
