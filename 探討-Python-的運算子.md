@@ -313,8 +313,8 @@ call __getitem__(5)
 
 ## == iterable ==
 > TypeError: 'A' object is not iterable
-<br>iterable: 可迭代的/可走訪的/可遍歷的
-<br>iterator: 迭代器/迭代子/疊代器，有時又稱游標（cursor）
+<br> - iterable: 可迭代的 / 可走訪的 / 可遍歷的
+<br> - iterator: 迭代器 / 迭代子 / 疊代器，有時又稱游標（cursor）
 <br>實作 ```__iter__``` 和 ```__next__```，才可以迭代每個項目，如 for fruit in fruits
 
 使用他人的迭代器(iterator)
