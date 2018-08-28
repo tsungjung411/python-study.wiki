@@ -493,7 +493,7 @@ print('len(b):', len(b))
 執行結果：
 ```
 len(a): 5
-len(a): 6
+len(b): 6
 ```
 
 參考資料：
