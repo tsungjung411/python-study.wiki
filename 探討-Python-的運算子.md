@@ -468,7 +468,8 @@ StopIteration:
 <br>
 
 ## == len ==
-> 回傳「某個物件」所擁有的元素之個數
+> TypeError: object of type 'A' has no len()
+<br>回傳「某個物件」所擁有的元素之個數
 
 ```python
 class A:
