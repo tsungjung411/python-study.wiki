@@ -4,6 +4,7 @@
 4. [sliceable / subscriptable](#-sliceable--subscriptable-)
 5. [in / contains](#-in--contains-)
 6. [iterable](#-iterable-)
+7. [len](#-len-)
 
 ## == repr ==
 > 給「套件開發人員」用的低階輸出
@@ -463,3 +464,37 @@ StopIteration:
 
 參考資料：
 * [Build a Basic Python Iterator](https://stackoverflow.com/questions/19151/build-a-basic-python-iterator)
+
+<br>
+
+## == len ==
+> 回傳物件所有的元素個數
+
+```python
+class A:
+    def __init__(self, name):
+        self.__name = name
+    # end-of-def
+    
+    def __len__(self):
+        return len(self.__name)
+    # end-of-def
+# end-of-class
+```
+
+執行範例：
+```python
+a = A('Apple')
+b = B('Banana')
+print('len(a):', len(a))
+print('len(b):', len(b))
+```
+
+執行結果：
+```
+len(a): 5
+len(a): 6
+```
+
+參考資料：
+* [Python - TypeError: object of type '…' has no len()](https://stackoverflow.com/questions/27089682/python-typeerror-object-of-type-has-no-len)
