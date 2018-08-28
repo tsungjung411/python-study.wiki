@@ -5,6 +5,7 @@
 5. [in / contains](#-in--contains-)
 6. [iterable](#-iterable-)
 7. [len](#-len-)
+8. 待續(__eq__, __lt__, ...)
 
 ## == repr ==
 > 給「套件開發人員」用的低階輸出
@@ -312,6 +313,8 @@ call __getitem__(5)
 
 ## == iterable ==
 > TypeError: 'A' object is not iterable
+<br>iterable: 可迭代的/可走訪的/可遍歷的
+<br>iterator: 迭代器/迭代子/疊代器，有時又稱游標（cursor）
 <br>實作 ```__iter__``` 和 ```__next__```，才可以迭代每個項目，如 for fruit in fruits
 
 使用他人的迭代器(iterator)
@@ -499,3 +502,9 @@ len(b): 6
 
 參考資料：
 * [Python - TypeError: object of type '…' has no len()](https://stackoverflow.com/questions/27089682/python-typeerror-object-of-type-has-no-len)
+
+<br>
+
+## 其他關鍵字
+- 運算子(operator)
+- 實作(implement, implementation)
