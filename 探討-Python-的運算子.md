@@ -6,8 +6,8 @@
 6. [iterable](#-iterable-)
 7. [len](#-len-)
 8. [lt / gt](#-lt--gt-)
-9. [le / ge](#-le--ge-)
-9. 待續(__eq__, __lt__, ...)
+9. [eq / ne](#-eq--ne-)
+10. [le / ge](#-le--ge-)
 
 ## == repr ==
 > 給「套件開發人員」用的低階輸出
@@ -570,6 +570,75 @@ __lt__: 11 < 12
 a < ｂ: True
 __gt__: 11 > 12
 a > ｂ: True  # 有支援 __gt__，直接呼叫，不再呼叫 __lt__
+```
+
+參考資料：
+* [Standard operators as functions](https://docs.python.org/3/library/operator.html)
+
+<br>
+
+## == eq / ne ==
+> 預設是比較兩者的記憶體位址
+<br>回傳「兩個物件」的比較結果（針對等於、不等於）
+
+#### Case1 只實作 ```__eq__``` (equal to, 等於)
+```python
+class A:
+    def __init__(self, value):
+        self.value = value
+    # end-of-def
+    
+    def __eq__(self, other):
+        print('__eq__:', self, '==', other)
+        return self.value == other.value
+    # end-of-def
+    
+    def __repr__(self):
+        return repr(self.value)
+    # end-of-def
+# end-of-class
+```
+
+執行範例：
+```python
+a = A(11)
+b = A(12)
+print("a == ｂ:", a == b)
+print("a != ｂ:", a != b)
+```
+
+執行結果：
+```
+__eq__: 11 == 12
+a == ｂ: False
+__eq__: 11 == 12
+a != ｂ: True  # 沒有實作等於運算子，於是將 a==b 的執行結果反轉
+```
+
+#### Case2: 補實作 ```__ne__``` (not equal to, 不等於)
+```python
+class B(A):
+    def __ne__(self, other):
+        print('__ne__:', self, '!=', other)
+        return self.value != other.value
+    # end-of-def
+# end-of-class
+```
+
+執行範例：
+```python
+a = B(11)
+b = B(12)
+print("a == ｂ:", a == b)
+print("a != ｂ:", a != b)
+```
+
+執行結果：
+```
+__eq__: 11 == 12
+a == ｂ: False
+__ne__: 11 != 12
+a != ｂ: True  # 有支援 __ne__，直接呼叫，不再呼叫 __eq__
 ```
 
 參考資料：
