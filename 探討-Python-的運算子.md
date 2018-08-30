@@ -5,7 +5,8 @@
 5. [in / contains](#-in--contains-)
 6. [iterable](#-iterable-)
 7. [len](#-len-)
-7. [lt / gt](#-lt--gt-)
+8. [lt / gt](#-lt--gt-)
+9. [le / ge](#-le--ge-)
 9. 待續(__eq__, __lt__, ...)
 
 ## == repr ==
@@ -570,6 +571,79 @@ a < ｂ: True
 __gt__: 11 > 12
 a > ｂ: True  # 有支援 __gt__，直接呼叫，不再呼叫 __lt__
 ```
+
+參考資料：
+* [Standard operators as functions](https://docs.python.org/3/library/operator.html)
+
+<br>
+
+## == le / ge ==
+> TypeError: unorderable types: A() <= A()
+> TypeError: unorderable types: A() >= A()
+<br>回傳「兩個物件」的比較結果（針對大於或等於、小於或等於）
+
+#### Case1 只實作 ```__le__``` (less than or equal to, 小於或等於)
+```python
+class A:
+    def __init__(self, value):
+        self.value = value
+    # end-of-def
+    
+    def __le__(self, other):
+        print('__le__:', self, '<=', other)
+        return self.value < other.value
+    # end-of-def
+    
+    def __repr__(self):
+        return repr(self.value)
+    # end-of-def
+# end-of-class
+```
+
+執行範例：
+```python
+a = A(11)
+b = A(12)
+print("a <= ｂ:", a <= b)
+print("a >= ｂ:", a >= b)
+```
+
+執行結果：
+```
+__le__: 11 <= 12
+a <= ｂ: True
+__le__: 12 <= 11
+a >= ｂ: False  # 沒有實作大於等於運算子，於是將 a>=b 轉成 b<=a 來執行小於等於運算子
+```
+
+#### Case2: 補實作 ```__ge__``` (greater than or equal to, 大於或等於)
+```python
+class B(A):
+    def __gt__(self, other):
+        print('__ge__:', self, '>=', other)
+        return self.value < other.value
+    # end-of-def
+# end-of-class
+```
+
+執行範例：
+```python
+a = B(11)
+b = B(12)
+print("a <= ｂ:", a <= b)
+print("a >= ｂ:", a >= b)
+```
+
+執行結果：
+```
+__le__: 11 <= 12
+a <= ｂ: True
+__le__: 12 <= 11
+a >= ｂ: False  # 有支援 __ge__，直接呼叫，不再呼叫 __le__
+```
+有實作 ```__eq__```, ```__lt__``` 並不能執行 ```__le__```，必須實作 ```__le__``` 或 ```__ge__```
+
+有實作 ```__eq__```, ```__gt__``` 並不能執行 ```__ge__```，必須實作 ```__le__``` 或 ```__ge__```
 
 參考資料：
 * [Standard operators as functions](https://docs.python.org/3/library/operator.html)
