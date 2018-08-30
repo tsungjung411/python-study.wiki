@@ -5,7 +5,8 @@
 5. [in / contains](#-in--contains-)
 6. [iterable](#-iterable-)
 7. [len](#-len-)
-8. 待續(__eq__, __lt__, ...)
+7. [lt / gt](#-lt--gt-)
+9. 待續(__eq__, __lt__, ...)
 
 ## == repr ==
 > 給「套件開發人員」用的低階輸出
@@ -502,6 +503,76 @@ len(b): 6
 
 參考資料：
 * [Python - TypeError: object of type '…' has no len()](https://stackoverflow.com/questions/27089682/python-typeerror-object-of-type-has-no-len)
+
+<br>
+
+## == lt / gt ==
+> TypeError: unorderable types: A() < A()
+> TypeError: unorderable types: A() > A()
+<br>回傳「兩個物件」的比較結果（針對大於、小於）
+
+#### Case1 只實作 ```__lt__``` (less than, 小於)
+```python
+class A:
+    def __init__(self, value):
+        self.value = value
+    # end-of-def
+    
+    def __lt__(self, other):
+        print('__lt__:', self, '<', other)
+        return self.value < other.value
+    # end-of-def
+    
+    def __repr__(self):
+        return repr(self.value)
+    # end-of-def
+# end-of-class
+```
+
+執行範例：
+```python
+a = A(11)
+b = A(12)
+print("a < ｂ:", a < b)
+print("a > ｂ:", a > b)
+```
+
+執行結果：
+```
+__lt__: 11 < 12
+a < ｂ: True
+__lt__: 12 < 11
+a > ｂ: False  # 沒有實作大於運算子，於是將 a>b 轉成 b<a 來執行小於運算子
+```
+
+#### Case2: 補實作 ```__gt__``` (greater than, 大於)
+```python
+class B(A):
+    def __gt__(self, other):
+        print('__gt__:', self, '>', other)
+        return self.value < other.value
+    # end-of-def
+# end-of-class
+```
+
+執行範例：
+```python
+a = B(11)
+b = B(12)
+print("a < ｂ:", a < b)
+print("a > ｂ:", a > b)
+```
+
+執行結果：
+```
+__lt__: 11 < 12
+a < ｂ: True
+__gt__: 11 > 12
+a > ｂ: True  # 有支援 __gt__，直接呼叫，不再呼叫 __lt__
+```
+
+參考資料：
+* [Standard operators as functions](https://docs.python.org/3/library/operator.html)
 
 <br>
 
