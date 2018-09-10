@@ -63,4 +63,4 @@ def append_position(a, b, x_list = None):
 * 地雷, 陷阱, 臭蟲(bug),
 * 方法(method), 函數(function), 宣告
 * 默認參數/預設參數(default parameter), 無引數(no argument)
-* 可變物件(mutable object), 不可變物件(immutable object)
+* 可變物件/可變動物件(mutable object), 不可變物件/不可變動物件(immutable object)
