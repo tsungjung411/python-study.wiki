@@ -30,7 +30,8 @@ True
 ```
 
 ### 結果說明：
-* 預設參數 x_list = []，該變數是屬於「靜態變數」，能紀錄最後一次執行結果
+* 預設參數 x_list = []<br>執行參數初始化後，就不再執行第二次，因此後續的操作都是拿到同一個物件
+* 只要預設參數是「可變物件(mutable object)」，都會有此情形，使用上要特別小心
 
 <br>
 
@@ -52,6 +53,8 @@ def append_position(a, b, x_list = None):
 
 ### 其他參考
 * [def 陳述句](https://openhome.cc/Gossip/Python/DefStatement.html)
+* [學習編寫 Python 時應該避免的三種錯誤](https://blog.chairco.me/posts/2017/07/3%20mistakes%20to%20avoid%20when%20learning%20to%20code%20in%20Python.html)
+* [不可變物件](https://zh.wikipedia.org/wiki/%E4%B8%8D%E5%8F%AF%E8%AE%8A%E7%89%A9%E4%BB%B6)
 
 <br>
 
