@@ -47,3 +47,15 @@ def append_position(a, b, x_list = None):
     return x_list
 # end-of-def
 ```
+
+<br>
+
+### 其他參考
+* [def 陳述句](https://openhome.cc/Gossip/Python/DefStatement.html)
+
+<br>
+
+### 關鍵字：
+* 地雷, 陷阱, 臭蟲(bug),
+* 方法(method), 函數(function), 宣告
+* 預設參數(default parameter), 無引數(no argument)
