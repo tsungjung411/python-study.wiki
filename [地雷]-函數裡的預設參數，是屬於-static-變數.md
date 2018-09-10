@@ -1,0 +1,43 @@
+```python
+def append_position(a, b, x_list = []):
+    for x in range(a, b + 1):
+        x_list.append(x)
+    # end-of-for
+    return x_list
+# end-of-def
+        
+default_x_list = [1, 2]
+x_list1 = append_position(3, 5, default_x_list)
+print(x_list1) # [1, 2, 3, 4, 5]...預期結果
+print(x_list1 == default_x_list) # True
+
+x_list2 = append_position(1, 3)
+print(x_list2) #[1, 2, 3]...預期結果
+
+x_list3 = append_position(1, 5)
+print(x_list3) # [1, 2, 3, 1, 2, 3, 4, 5]...非預期結果
+print(x_list3 == x_list2) # True
+```
+
+執行結果：
+```
+[1, 2, 3, 4, 5]
+True
+[1, 2, 3]
+[1, 2, 3, 1, 2, 3, 4, 5]
+True
+```
+
+正確寫法：
+```python
+def append_position(a, b, x_list = None):
+    if x_list == None:
+        x_list = []
+    # end-of-if
+    
+    for x in range(a, b + 1):
+        x_list.append(x)
+    # end-of-for
+    return x_list
+# end-of-def
+```
