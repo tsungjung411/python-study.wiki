@@ -1,3 +1,4 @@
+### 程式範例
 ```python
 def append_position(a, b, x_list = []):
     for x in range(a, b + 1):
@@ -19,7 +20,7 @@ print(x_list3) # [1, 2, 3, 1, 2, 3, 4, 5]...非預期結果
 print(x_list3 == x_list2) # True
 ```
 
-執行結果：
+### 執行結果：
 ```
 [1, 2, 3, 4, 5]
 True
@@ -28,7 +29,12 @@ True
 True
 ```
 
-正確寫法：
+### 結果說明：
+* 預設參數 x_list = []，該變數是屬於「靜態變數」，能紀錄最後一次執行結果
+
+<br>
+
+### 正確寫法：
 ```python
 def append_position(a, b, x_list = None):
     if x_list == None:
