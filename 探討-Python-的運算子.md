@@ -1,6 +1,6 @@
 1. [repr](#-repr-)
 2. [str](#-str-)
-3. [indexing](#-indexing-)
+3. [indexing / item assignment / item deletion](#-indexing--item-assignment--item-deletion-)
 4. [sliceable / subscriptable](#-sliceable--subscriptable-)
 5. [in / contains](#-in--contains-)
 6. [iterable](#-iterable-)
@@ -90,7 +90,7 @@ B: str: My name is Apple  <--- class B 將 __str__ 覆寫掉了
 
 <br>
 
-## == indexing ==
+## == indexing / item assignment / item deletion ==
 > TypeError: 'A' object does not support indexing
 <br>透過 ```__getitem__``` 實作 indexing，才可以透過陣列索引方式，取得某個值，如 A[0], A['name']
 
