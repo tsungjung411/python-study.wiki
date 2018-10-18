@@ -177,7 +177,11 @@ After deleing 'Cherry', the list is ['Avocado', 'Banana']
 > TypeError: 'A' object is not subscriptable
 <br> - slice: 片段
 <br> - subscript: 下標
-<br>實作 indexing，才可以透過陣列索引方式，取得某個區間，如 A[1:3], A[-1]
+<br>透過 ```__getitem__``` 實作 indexing，才可以透過陣列索引方式，取得某個區間，如 A[1:3], A[-1]
+
+> 錯誤訊息 not subscriptable 與 not indexing 的差別在於：
+<br> - A[0] 屬於 indexing
+<br> - A['name'] 屬於 subscripting
 
 ```python
 # use above class FruitList
