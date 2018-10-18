@@ -92,7 +92,13 @@ B: str: My name is Apple  <--- class B 將 __str__ 覆寫掉了
 
 ## == indexing ==
 > TypeError: 'A' object does not support indexing
-<br>實作 indexing，才可以透過陣列索引方式，取得某個值，如 A[0], A['name']
+<br>透過 ```__getitem__``` 實作 indexing，才可以透過陣列索引方式，取得某個值，如 A[0], A['name']
+
+> TypeError: 'A' object does not support item assignment
+<br>透過 ```__setitem__``` 實作 item assignment，才可以透過陣列索引方式，設定某個值，如 A[0]='Apple', A['name']='Apple'
+
+> TypeError: 'A' object doesn't support item deletion
+<br>透過 ```__delitem__``` 實作 item deletion，才可以透過陣列索引方式，刪除某個值，如 del A[0], del A['name']
 
 ```python
 class FruitList:
