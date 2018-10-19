@@ -4,6 +4,27 @@
 
 <br>
 
+## 動態生成 class：
+```python
+def show(msg):
+    print('msg: {}'.format(msg))
+
+class_name = 'A'
+bases = ()
+members = {'show': show}
+a = type(class_name, bases, members)
+print(a)
+a.show('hello')
+```
+
+執行結果：
+```
+<class '__main__.A'>
+msg: hello
+```
+
+<br>
+
 ## Singleton 實作方式(non thread safe) - 範例一：
 ```python
 class A:
