@@ -6,21 +6,39 @@
 
 ## 動態生成 class：
 ```python
-def show(msg):
-    print('msg: {}'.format(msg))
+class A: 
+    def show(msg):
+        print('A.msg: {}'.format(msg))
 
-class_name = 'A'
-bases = ()
-members = {'show': show}
-a = type(class_name, bases, members)
-print(a)
-a.show('hello')
+def showB(msg):
+    print('B.msg: {}'.format(msg))
+
+def __init__():
+    print('__init__')
+
+# dynamically define class B
+class_name = 'B'
+bases = (A,)
+members = {
+    '__init__': __init__,
+    'showB': showB,
+}
+b = type(class_name, bases, members)
+
+print('class B:', b)
+print('base class of B:', b.__bases__)
+print('b.mro():', b.mro())
+b.show('hello')
+b.showB('hello')
 ```
 
 執行結果：
 ```
-<class '__main__.A'>
-msg: hello
+class B: <class '__main__.B'>
+base class of B: (<class '__main__.A'>,)
+b.mro(): [<class '__main__.B'>, <class '__main__.A'>, <class 'object'>]
+A.msg: hello
+B.msg: hello
 ```
 
 <br>
