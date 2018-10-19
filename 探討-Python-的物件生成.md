@@ -127,6 +127,8 @@ class A:
     
 # end-of-class
 
+# if not inherited from type, an error will happen:
+# TypeError: object() takes no parameters
 class SingletonB(type):
     __instance = None
     
