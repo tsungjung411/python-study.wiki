@@ -738,7 +738,7 @@ a >= ｂ: False  # 有支援 __ge__，直接呼叫，不再呼叫 __le__
 ## == subtraction ==
 執行 ```'abc123xyz' - '123'```，亦即將字串 'abc123xyz' 刪除掉子字串 '123'
 > TypeError: unsupported operand type(s) for -: 'str' and 'str'
-<br>需要實作 ```__sub__(self, other)
+<br>需要實作 ```__sub__(self, other)```
 
 ```python
 class string(str):
