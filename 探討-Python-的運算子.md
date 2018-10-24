@@ -8,6 +8,7 @@
 8. [lt / gt](#-lt--gt-)
 9. [eq / ne](#-eq--ne-)
 10. [le / ge](#-le--ge-)
+11. [-(sub)](#-subtraction-)
 
 ## == repr ==
 > 給「套件開發人員」用的低階輸出
@@ -729,6 +730,41 @@ a >= ｂ: False  # 有支援 __ge__，直接呼叫，不再呼叫 __le__
 
 參考資料：
 * [Standard operators as functions](https://docs.python.org/3/library/operator.html)
+
+<br>
+
+<br>
+
+## == subtraction ==
+執行 ```'abc123xyz' - '123'```，亦即將字串 'abc123xyz' 刪除掉子字串 '123'
+> TypeError: unsupported operand type(s) for -: 'str' and 'str'
+<br>需要實作 ```__sub__(self, other)
+
+```python
+class string(str):
+    def __sub__(self, other):
+        return self.replace(other, '')
+    # end-of-def
+# end-of-class
+```
+
+執行範例：
+```python
+s1 = string('abc123xyz')
+print(s1)
+s2 = s1 - '123'
+print(s2)
+```
+
+執行結果：
+```
+abc123xyz
+abcxyz
+```
+
+參考資料：
+* [\_\_sub\_\_(self, other)](https://docs.python.org/3.5/reference/datamodel.html#object.__sub__)
+* [其他運算子](https://docs.python.org/3.5/reference/datamodel.html#emulating-numeric-types)
 
 <br>
 
