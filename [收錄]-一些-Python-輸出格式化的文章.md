@@ -1,0 +1,1 @@
+- [字串格式化](https://openhome.cc/Gossip/Python/StringFormat.html)
