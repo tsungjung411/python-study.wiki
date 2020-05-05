@@ -14,7 +14,7 @@
   ```python
   os.system("clear") # For Linux
   ```
-  - 連同舊的 log 都被清除
+  - 連同舊的 log 都被清除，而不是只是將捲軸捲到空白處
 
 <br>
 
