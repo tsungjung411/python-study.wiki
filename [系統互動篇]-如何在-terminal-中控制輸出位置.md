@@ -3,6 +3,8 @@
   - ESC(退出鍵)：\x1B(16進位)
 - [ANSI escape code](https://en.wikipedia.org/wiki/ANSI_escape_code)
 
+<br>
+
 ## [清空畫面](https://stackoverflow.com/a/55192181/4359712)
 - Windows
   ```python
@@ -12,6 +14,8 @@
   ```python
   os.system("clear") # For Linux
   ```
+
+<br>
 
 ## 透過字元碼控制「清空畫面」
 ```python
