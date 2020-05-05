@@ -30,5 +30,5 @@ print(chr)
   - Moves the cursor to row n, column m.
   - The values are 1-based, and default to 1 (top left corner) if omitted.
 - 參考資料
-  - [What does this mean in Python '\x1b[2K'?](https://stackoverflow.com/a/55192083/4359712)
+  - [What does this mean in Python ```'\x1b[2K'```?](https://stackoverflow.com/a/55192083/4359712)
   - [ANSI escape code](https://en.wikipedia.org/wiki/ANSI_escape_code)
