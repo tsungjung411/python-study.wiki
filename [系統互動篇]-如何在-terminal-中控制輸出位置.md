@@ -14,13 +14,14 @@
   ```python
   os.system("clear") # For Linux
   ```
+  - 連同舊的 log 都被清除
 
 <br>
 
 ## 透過字元碼控制「清空畫面」
 ```python
-chr = '\x1b[2J\x1b[H'
-print(chr)
+clear = '\x1b[2J\x1b[H'
+print(clear)
 ```
 - ```\x1b``` 表示輸出 ```ESC``` 字元
 - ```[2J``` 表示清空所有字元，但游標不變
