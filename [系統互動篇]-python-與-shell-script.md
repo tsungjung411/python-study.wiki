@@ -16,4 +16,5 @@
       }
   }
   ```
-  
+  - 參考資料
+    - [How can I pretty-print JSON in a shell script?](https://stackoverflow.com/questions/352098/how-can-i-pretty-print-json-in-a-shell-script)
