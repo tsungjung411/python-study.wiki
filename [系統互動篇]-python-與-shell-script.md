@@ -45,4 +45,4 @@
   ```
   $ flag=' 123 abc \n'
   $ new_flag=```python3 -c "print( '$flag'.strip() )"```
-  ``
+  ```
