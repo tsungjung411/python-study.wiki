@@ -31,7 +31,7 @@
     10
   $ python3 -c "print(len('$flag'))"
     10
-  $ python3 -c "print(len('$flag'.strip()))"
+  $ python3 -c "print( len('$flag'.strip()) )"
     7
   $ new_flag=```python3 -c "print( '$flag'.strip() )"```
   
