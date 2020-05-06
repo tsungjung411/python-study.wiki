@@ -18,3 +18,26 @@
   ```
   - 參考資料
     - [How can I pretty-print JSON in a shell script?](https://stackoverflow.com/questions/352098/how-can-i-pretty-print-json-in-a-shell-script)
+
+<br>
+
+- ## shell script 如何透過 python 去除字串的前後空白？
+  ```bash
+  # 從檔案的第一行，讀到的 flag 值
+  $ flag=' 123 abc \n'
+  
+  # 檢查長度變化，並執行 strip()，相當於 trim()
+  $ python3 -c "print(len(\"$flag\"))"
+    10
+  $ python3 -c "print(len('$flag'))"
+    10
+  $ python3 -c "print(len('$flag'.strip()))"
+    7
+  $ new_flag=```python3 -c "print( '$flag'.strip() )"```
+  
+  # 檢查長度
+  $ echo $new_flag
+    123 abc
+  $ python3 -c "print(len('$new_flag'))"
+    7
+  ```
