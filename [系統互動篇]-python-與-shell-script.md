@@ -41,3 +41,8 @@
   $ python3 -c "print(len('$new_flag'))"
     7
   ```
+  核心處理
+  ```
+  $ flag=' 123 abc \n'
+  $ new_flag=```python3 -c "print( '$flag'.strip() )"```
+  ``
