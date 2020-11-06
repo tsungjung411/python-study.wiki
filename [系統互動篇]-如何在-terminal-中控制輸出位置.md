@@ -8,11 +8,18 @@
 ## [清空畫面](https://stackoverflow.com/a/55192181/4359712)
 - Windows
   ```python
+  import os
   os.system("cls") # For Windows
   ```
 - Linux
   ```python
+  import os
   os.system("clear") # For Linux
+  ```
+  或是
+  ```
+  import subprocess
+  subprocess.call("clear")
   ```
   - 連同舊的 log 都被清除，而不是只是將捲軸捲到空白處
 
