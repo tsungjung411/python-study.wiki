@@ -31,7 +31,7 @@ clear = '\x1b[2J\x1b[H'
 print(clear)
 ```
 - ```\x1b``` 表示輸出 ```ESC``` 字元
-- ```[2J``` 表示清空所有字元，但游標不變
+- [```[2J```](https://en.wikipedia.org/wiki/ANSI_escape_code#Terminal_output_sequences) 表示清空所有字元，但游標不變
   - If n is 1, clear from cursor to beginning of the screen.
   - If n is 2, clear entire screen
 - ```[H``` 將游標移到 (1,1)最上角
