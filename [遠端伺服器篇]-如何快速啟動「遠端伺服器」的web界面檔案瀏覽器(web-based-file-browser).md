@@ -18,5 +18,8 @@ ubuntu@remote-server$ python3 -m http.server 9999
 Serving HTTP on 0.0.0.0 port 9999 (http://0.0.0.0:9999/) ...
 ```
 
-## 測試瀏覽器存取 http://203.145.218.3:9999/
+<br>
+
+## 測試瀏覽器存取
+http://203.145.218.3:9999/
 ![](https://i.imgur.com/U7TRk4P.png)
