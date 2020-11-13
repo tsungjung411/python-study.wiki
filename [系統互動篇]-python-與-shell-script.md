@@ -46,3 +46,13 @@
   $ flag=' 123 abc \n'
   $ new_flag=```python3 -c "print( '$flag'.strip() )"```
   ```
+
+<br>
+
+- ## 透過 python 執行 shell script
+  - [[收錄] How to Execute Shell Commands with Python](https://janakiev.com/blog/python-shell-commands/)
+  - 範例
+    ```
+    import os
+    os.system('ls -l')
+    ```
