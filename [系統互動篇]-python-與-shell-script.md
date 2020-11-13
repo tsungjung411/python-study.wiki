@@ -1,4 +1,4 @@
-## Q: 如何在 shell script 中，以 JSON 結構化輸出？ A:透過 python 的模組工具 json.tool
+## Q: 如何在 shell script 中，以 JSON 結構化輸出？ <br>A:透過 python 的模組工具 json.tool
   ```bash
   $ echo '{"profile": {"name": "TJ", "birth": {"year": 2000, "month": 4}}}'
   {"profile": {"name": "TJ", "birth": {"year": 2000, "month": 4}}}
@@ -54,11 +54,11 @@
   - 範例
     ```python
     import os
-    os.system('ls -l')
+    os.system('ls -l') # 無回傳值
     ```
-    ```
+    ```python
     import os
-    stream = os.popen('ls -l')
+    stream = os.popen('ls -l') # 有回傳值
     output = stream.read()
     print(output)
     
