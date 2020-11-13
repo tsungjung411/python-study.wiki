@@ -1,4 +1,4 @@
-- ## 如何在 shell script 中，以 JSON 結構化輸出？
+## Q: 如何在 shell script 中，以 JSON 結構化輸出？ A:透過 python 的模組工具 json.tool
   ```bash
   $ echo '{"profile": {"name": "TJ", "birth": {"year": 2000, "month": 4}}}'
   {"profile": {"name": "TJ", "birth": {"year": 2000, "month": 4}}}
@@ -21,7 +21,7 @@
 
 <br>
 
-- ## shell script 如何透過 python 去除字串的前後空白？
+## shell script 如何透過 python 去除字串的前後空白？
   ```bash
   # 從檔案的第一行，讀到的 flag 值
   $ flag=' 123 abc \n'
@@ -49,10 +49,10 @@
 
 <br>
 
-- ## 透過 python 執行 shell script
+## 透過 python 執行 shell script
   - [[收錄] How to Execute Shell Commands with Python](https://janakiev.com/blog/python-shell-commands/)
   - 範例
-    ```
+    ```python
     import os
     os.system('ls -l')
     ```
