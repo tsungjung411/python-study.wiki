@@ -56,3 +56,12 @@
     import os
     os.system('ls -l')
     ```
+    ```
+    import os
+    stream = os.popen('ls -l')
+    output = stream.read()
+    print(output)
+    
+    with open('debug.txt', 'w') as f:
+        f.write(output)
+    ```
