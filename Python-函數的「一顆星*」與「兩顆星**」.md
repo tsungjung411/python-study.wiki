@@ -87,6 +87,57 @@ TypeError: unsupported operand type(s) for +=: 'int' and 'tuple'
 * 「兩顆星**」若用在函數的參數(parameter)，表示「收合(Collapse)」多個傳入引數，變成一個傳入參數
 * 「兩顆星**」若用在函數的引數(argument)，表示「展開(Expand)」一個傳入引數，變成多個傳入參數
 
+### 展開例子1
+```python
+x = {'A': '1', 'B': 2, 'C': 3.0, 'D': True}
+def expand(A, B, C, D, E=None):
+    print(A, B, C, D, E)
+
+print(x)
+expand(**x)
+```
+執行結果：
+```
+{'A': '1', 'B': 2, 'C': 3.0, 'D': True}
+1 2 3.0 True None
+```
+- 必要的參數，必須一致，否則會有錯誤：
+  - 數量太少
+    > TypeError: expand() missing 1 required positional argument: 'D'
+  - 數量太多
+    > TypeError: expand() got an unexpected keyword argument 'F'
+
+### 收合例子1
+```python
+def collapse(**args):
+    print('args:', args)
+
+collapse(A='1', B=2, C=3.0, D=True)
+```
+執行結果：
+```
+args: {'A': '1', 'B': 2, 'C': 3.0, 'D': True}
+```
+
+### 展開與收合並用
+```python
+def collapse(**args):
+    print('args:', args)
+
+collapse(A='1', B=2, C=3.0, D=True)
+
+x = {'A': '1', 'B': 2, 'C': 3.0, 'D': True}
+print('x:', x)
+collapse(**x)
+```
+執行結果：
+```
+args: {'A': '1', 'B': 2, 'C': 3.0, 'D': True}
+x: {'A': '1', 'B': 2, 'C': 3.0, 'D': True}
+args: {'A': '1', 'B': 2, 'C': 3.0, 'D': True}
+```
+
+### Misc
 ```python
 def black_box(**args_dict):
     # *args_dict 表示「收合(Collapse)」多個傳入參數，變成一個參數
