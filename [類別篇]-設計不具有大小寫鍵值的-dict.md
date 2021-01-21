@@ -1,5 +1,5 @@
 ## 基本版
-```
+```python
 class IgnoreCaseDict(dict):
 
     def __setitem__(self, key, value):
@@ -32,7 +32,7 @@ full_NAME: tj_tsai
 ```
 
 ## 完整版
-```
+```python
 class CaseInsensitiveDict(dict):
     def __init__(self, default_dict = None):
         if default_dict != None:
