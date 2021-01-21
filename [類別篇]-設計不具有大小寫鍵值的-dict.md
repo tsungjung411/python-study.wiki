@@ -1,5 +1,5 @@
 ```
-class IgnoreDict(dict):
+class IgnoreCaseDict(dict):
 
     def __setitem__(self, key, value):
         if type(key) == str:
@@ -11,7 +11,7 @@ class IgnoreDict(dict):
             key = key.lower()
         return super().__getitem__(key)
         
-d = IgnoreDict()
+d = IgnoreCaseDict()
 d['NAME'] = 'tj'
 d['full_name'] = 'tj_tsai'
 d[None] = 'none key'
