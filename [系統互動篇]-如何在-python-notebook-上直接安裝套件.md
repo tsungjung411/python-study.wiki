@@ -3,6 +3,15 @@
 - jupyter notebook
 - ipython
 
+## python --version
+```python=
+import sys
+!{sys.executable} --version
+```
+執行結果
+```
+Python 3.7.8
+```
 
 ## pip install
 ```python=
