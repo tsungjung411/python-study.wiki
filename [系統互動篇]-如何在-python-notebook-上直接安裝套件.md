@@ -3,6 +3,8 @@
 - jupyter notebook
 - ipython
 
+<br>
+
 ## python --version
 ```python=
 import sys
@@ -12,6 +14,8 @@ import sys
 ```
 Python 3.7.8
 ```
+
+<br>
 
 ## pip install
 ```python=
