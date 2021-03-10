@@ -28,12 +28,13 @@ import sys
 
 
 ## 可直接在 python 環境安裝 (2021.03.10)
-```python
+```python=
 import os
 os.system('pip --version')
 os.system('pip install --upgrade pip')
 ```
-```
+
+```python=
 import importlib.util
 importlib.util.find_spec('sklearn')
 ModuleSpec(name='sklearn', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7f9b76467f98>, origin='/home/diatango_lin/tj_tsai/workspace/ml_scikit/ml-env/lib/python3.6/site-packages/sklearn/__init__.py', submodule_search_locations=['/home/diatango_lin/tj_tsai/workspace/ml_scikit/ml-env/lib/python3.6/site-packages/sklearn'])
