@@ -6,14 +6,25 @@
 <br>
 
 ## python --version
-```python
-import sys
-!{sys.executable} --version
-```
-執行結果
-```
-Python 3.7.8
-```
+- 方法一：
+  ```python
+  import sys
+  !{sys.executable} --version
+  ```
+  執行結果
+  ```
+  Python 3.7.8
+  ```
+- 方法二：
+  ```python
+  # both okay
+  !python --version
+  ! python --version
+  ```
+  執行結果
+  ```
+  Python 3.7.8
+  ```
 
 <br>
 
