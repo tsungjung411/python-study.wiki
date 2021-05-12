@@ -45,6 +45,15 @@ import os
 os.system('pip --version')
 os.system('pip install --upgrade pip')
 ```
+或是
+```
+import sys
+import os
+
+python_path = sys.executable
+cmd = python_path + ' -m pip install --upgrade pip'
+os.system(cmd)
+```
 
 ```python
 import importlib.util
