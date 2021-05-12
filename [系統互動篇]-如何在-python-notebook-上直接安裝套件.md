@@ -68,3 +68,26 @@ if importlib.util.find_spec('sklearn') == None:
 ```
 - 參考資料
   - [執行 Python 腳本模組](https://docs.microsoft.com/zh-tw/azure/machine-learning/algorithm-module-reference/execute-python-script)
+
+<br>
+
+## 寫好的 pip_install 函數
+```python
+def pip_install(python_lib):
+    import importlib.util
+    import sys
+    import os
+    
+    module = importlib.util.find_spec(python_lib)
+    if module == None:
+        python_path = sys.executable
+        cmd = python_path + ' -m pip install ' + python_lib
+        os.system(cmd)
+    else:
+        print('module info:\n  ', module)
+        print('module location:\n  ', module.submodule_search_locations)
+        print('The package "%s" already exists.' % python_lib)
+
+
+pip_install('sklearn')
+```
