@@ -46,7 +46,7 @@ os.system('pip --version')
 os.system('pip install --upgrade pip')
 ```
 或是
-```
+```python
 import sys
 import os
 
