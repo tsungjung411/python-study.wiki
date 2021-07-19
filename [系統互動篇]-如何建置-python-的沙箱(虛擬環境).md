@@ -10,9 +10,15 @@ $ source env/bin/activate
 ```
 
 ## 查看 python 是否指到 env 內部
+```bash
+# 不是輸入 python3.7
+$ python --version
+# 預期結果將不會是 python2 的版本，那就表示成功
+```
 
-```python
-# python code
+```bash
+$ python
 import sys
 sys.executable
+'/home/tj_tsai/workspace/env/bin/python'
 ```
