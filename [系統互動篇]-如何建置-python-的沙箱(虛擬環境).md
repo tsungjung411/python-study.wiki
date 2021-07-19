@@ -23,4 +23,4 @@ sys.executable
 '/home/tj_tsai/workspace/env/bin/python'
 ```
 
-#python #建立 #create #建置 #setup #沙箱 #sandbox #虛擬環境 #virtualenv
+#python #建立 #create #建置 #setup #沙箱 #sandbox #虛擬環境 #virtualenv #pip #非全域安裝
