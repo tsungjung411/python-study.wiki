@@ -154,3 +154,4 @@ Traceback (most recent call last):
   File "<string>", line 16, in main
 NameError: name 'hello' is not defined
 ```
+－在進入到 main() 內部執行，所有的參考 (package, function, variable) 都消失了...
