@@ -22,6 +22,16 @@ if __name__ == '__main__':
 else:
     print("You are not the '__main__'!")
 ```
+執行結果：
+```
+$ python A.py
+dir(): ['__annotations__', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', 'os']
+__package__: None
+__file__: A.py
+__name__: __main__
+[hello] Hello!
+[hi] file exists: True
+```
 
 <br>
 
