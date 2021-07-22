@@ -67,7 +67,7 @@ if importlib.util.find_spec('sklearn') == None:
    os.system('pip install sklearn')
 ```
 - 參考資料
-  - [執行 Python 腳本模組](https://docs.microsoft.com/zh-tw/azure/machine-learning/algorithm-module-reference/execute-python-script)
+  - [執行 Python 腳本模組](https://docs.microsoft.com/zh-tw/azure/machine-learning/algorithm-module-reference/execute-python-script) (動態檢查套件是否有安裝)
 
 <br>
 
