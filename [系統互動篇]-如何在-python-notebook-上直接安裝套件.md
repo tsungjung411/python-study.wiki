@@ -97,16 +97,19 @@ pip_install('sklearn')
 import importlib
 
 def install_and_import(package):
+    '''
+    Install and import the given package.
+    '''
     module_spec = importlib.util.find_spec(package)
     if module_spec == None:
         !pip3 install package
     else:
-        print('已安裝 {} 套件!'.format(package))
+        print('{} has been installed!'.format(package))
     
     module = importlib.import_module(package)
-    print("- 套件名稱:", module.__name__)
-    print("- 套件版本:", module.__version__)
-    print("- 套件路徑:", module.__path__)
+    print("- package name:", module.__name__)
+    print("- package version:", module.__version__)
+    print("- package path:", module.__path__)
     return module
 
 pd = install_and_import('pandas')
