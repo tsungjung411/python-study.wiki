@@ -102,7 +102,8 @@ def install_and_import(package):
     '''
     module_spec = importlib.util.find_spec(package)
     if module_spec == None:
-        !pip3 install package
+        print('$ pip3 install', package)
+        !pip3 install $package
     else:
         print('{} has been installed!'.format(package))
     
