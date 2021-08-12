@@ -72,6 +72,7 @@ if importlib.util.find_spec('sklearn') == None:
 <br>
 
 ## 寫好的 pip_install 函數
+### v1 (只能在純 python 環境上跑)
 ```python
 def pip_install(python_lib):
     import importlib.util
@@ -88,6 +89,25 @@ def pip_install(python_lib):
         print('module location:\n  ', module.submodule_search_locations)
         print('The package "%s" already exists.' % python_lib)
 
-
 pip_install('sklearn')
+```
+
+### v2 (可以在 python notebook 環境上跑)
+```python
+import importlib
+
+def install_and_import(package):
+    module_spec = importlib.util.find_spec(package)
+    if module_spec == None:
+        !pip3 install package
+    else:
+        print('已安裝 {} 套件!'.format(package))
+    
+    module = importlib.import_module(package)
+    print("- 套件名稱:", module.__name__)
+    print("- 套件版本:", module.__version__)
+    print("- 套件路徑:", module.__path__)
+    return module
+
+pd = install_and_import('pandas')
 ```
