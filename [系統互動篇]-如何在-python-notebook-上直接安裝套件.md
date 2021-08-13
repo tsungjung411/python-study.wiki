@@ -115,3 +115,5 @@ def install_and_import(package):
 
 pd = install_and_import('pandas')
 ```
+- [How to pass a variable to magic ´run´ function in IPython](https://stackoverflow.com/questions/14409167/how-to-pass-a-variable-to-magic-%C2%B4run%C2%B4-function-in-ipython)
+  - [Manual capture of command output](http://ipython.org/ipython-doc/rel-0.10.2/html/interactive/reference.html#manual-capture-of-command-output)
