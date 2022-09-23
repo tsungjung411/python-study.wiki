@@ -24,7 +24,7 @@
 
 執行時：
 ```
-$ $ python main.py 
+$ python main.py 
 Traceback (most recent call last):
   File "/main.py", line 8, in <module>
     main()
