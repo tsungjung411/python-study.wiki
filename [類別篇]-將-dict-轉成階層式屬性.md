@@ -51,7 +51,7 @@ class Dict(dict):
         if key == '_Dict__dict':
             super().__setattr__(key, value)
         else:
-            self.__dict['key'] = value
+            self.__dict[key] = value
 
     def __getattr__(self, key):
         return self.__dict[key]
@@ -86,8 +86,15 @@ class Dict(dict):
     def keys(self):
         return self.__dict.keys()
 
+    def update(self, new_dict: dict):
+        for k, v in new_dict.items():
+            self.__dict[k] = v
+
     def values(self):
         return self.__dict.values()
+
+    # note implemented yet
+    #  'clear', 'fromkeys', 'pop', 'popitem', 'setdefault'
 
 
 d = {'profile': {'name': {'first_name':'tj\'s', 'last_name': 'tsai'}, 'age': 18}}
