@@ -1,4 +1,4 @@
-
+## basic
 ```python
 class AttrDict(dict):
     def __init__(self, attr_dict):
@@ -31,4 +31,71 @@ d.A: a
 d.b: B
 d.C: {'C1': 'c1', 'C2': 'c2'}
 d.C.C1: c1
+```
+
+<br>
+
+## advanced
+```
+class Dict(dict):
+
+    def __init__(self, init_dict: dict = {}):
+        self.__dict = {}
+        for k, v in init_dict.items():
+            if type(v) == dict:
+                self.__dict[k] = Dict(v)
+            else:
+                self.__dict[k] = v
+
+    def __setattr__(self, key, value):
+        if key == '_Dict__dict':
+            super().__setattr__(key, value)
+        else:
+            self.__dict['key'] = value
+
+    def __getattr__(self, key):
+        return self.__dict[key]
+
+    def __hasattr__(self, key):
+        return key in self.__dict
+
+    def __setitem__(self, key, value):
+        self.__dict[key] = value
+
+    def __getitem__(self, key):
+        return self.__dict[key]
+
+    def __repr__(self):
+        return repr(self.__dict)
+
+    def copy(self):
+        new_dict = Dict()
+        for k, v in self.__dict.items():
+            if type(v) == Dict:
+                new_dict[k] = v.copy()
+            else:
+                new_dict[k] = v
+        return new_dict
+
+    def get(self, key, default=None):
+        return self.__dict.get(key, default)
+
+    def items(self):
+        return self.__dict.items()
+
+    def keys(self):
+        return self.__dict.keys()
+
+    def values(self):
+        return self.__dict.values()
+
+
+d = {'profile': {'name': {'first_name':'tj\'s', 'last_name': 'tsai'}, 'age': 18}}
+b = Dict(d)
+print(b)
+```
+
+執行結果：
+```
+{'profile': {'name': {'first_name': "tj's", 'last_name': 'tsai'}, 'age': 18}}
 ```
