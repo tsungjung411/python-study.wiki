@@ -36,7 +36,7 @@ d.C.C1: c1
 <br>
 
 ## advanced
-```
+```python
 class Dict(dict):
 
     def __init__(self, init_dict: dict = {}):
