@@ -99,3 +99,46 @@ print(b)
 ```
 {'profile': {'name': {'first_name': "tj's", 'last_name': 'tsai'}, 'age': 18}}
 ```
+
+<br>
+
+## final solution
+```python
+class Dict(dict):
+    def __init__(self, source = None):
+        if source is None:
+            super().__init__()
+        else:
+            super().__init__(source)
+
+        # convert all sub-dict to sub-Dict
+        for k, v in self.items():
+            if type(v) == dict:
+                self[k] = Dict(v)
+
+    def __setattr__(self, key, value):
+        if type(value) == dict:
+            self[key] = Dict(value)
+        else:
+            self[key] = value
+        
+    def __getattr__(self, key):
+        return self[key]
+
+    def __dir__(self):
+        # list the attributes of the dict, and all of its keys
+        return super().__dir__() + [k for k in self.keys()]
+
+    def copy(self):
+        # implement the deep copy
+        a_copy = Dict()
+        for k, v in self.items():
+            if type(v) == Dict:
+                # recursively copy
+                a_copy[k] = v.copy()
+            else:
+                a_copy[k] = v
+        return a_copy
+```
+- 參考資料
+  - [Python: Declaring Dynamic Attributes](https://amir.rachum.com/python-dynamic-attributes/)
